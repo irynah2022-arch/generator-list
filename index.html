@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Помощник учителя Беларуси — генератор промптов для рабочего листа учащегося</title>
+  <title>Помощник учителя Беларуси — генератор промптов для рабочего листа</title>
+  <meta name="description" content="Генератор промптов для рабочего листа учащегося: 30 предметов, русский и белорусский языки, формат А4. Автор — Ирина Гаевская."/>
   
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3RVNV79RDG"></script>
@@ -14,482 +15,698 @@
     gtag('config', 'G-3RVNV79RDG');
   </script>
 
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l9 11-9 11L3 12z' fill='%23e11d48'/%3E%3C/svg%3E"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+
   <style>
     :root {
-      --primary: #2a5c82;
-      --accent-blue: #4a90e2;
-      --accent-green: #6ac078;
-      --accent-orange: #ff9e44;
-      --accent-purple: #9b59b6;
-      --light-bg: #f5f7fa;
-      --white: #fff;
-      --dark: #2c3e50;
-      --text: #34495e;
+      --bg-main: #c8e6c9; 
+      --paper: #ffffff;
+      --paper-deep: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --flag-red: #e11d48;
+      --flag-red-deep: #be123c;
+      --leaf: #0d9488;
+      --leaf-bright: #14b8a6;
+      --amber: #d97706;
+      --amber-soft: #fbbf24;
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.6;
-      padding: 10px;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-main);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
     }
-    .top-bar {
-      max-width: 1200px;
-      margin: 0 auto 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      padding: 15px;
-      background: rgba(255,255,255,0.98);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    ::selection { background: rgba(13, 148, 136, 0.25); }
+
+    .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .bg-layer::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 520px 520px at -160px -160px, rgba(13, 148, 136, 0.15), transparent),
+        radial-gradient(ellipse 460px 460px at calc(100% + 160px) 33%, rgba(217, 119, 6, 0.1), transparent),
+        radial-gradient(ellipse 520px 380px at 25% 100%, rgba(225, 29, 72, 0.08), transparent);
+    }
+    .bg-layer::after {
+      content: ''; position: absolute; inset: 0; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36' viewBox='0 0 72 36'%3E%3Cpath d='M36 3l13 15-13 15-13-15z' fill='none' stroke='%23e11d48' stroke-width='1.6'/%3E%3Crect x='2' y='13' width='9' height='9' transform='rotate(45 6.5 17.5)' fill='%23e11d48'/%3E%3Crect x='61' y='13' width='9' height='9' transform='rotate(45 65.5 17.5)' fill='%23e11d48'/%3E%3C/svg%3E");
+      background-size: 72px 36px;
+    }
+
+    .ornament {
+      height: 12px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M12 0l6 6-6 6-6-6z' fill='%23e11d48'/%3E%3C/svg%3E");
+      background-size: 24px 12px;
+      background-repeat: repeat-x;
+    }
+
+    .paper {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
+      box-shadow: 0 4px 20px -5px rgba(15, 23, 42, 0.06);
     }
-    .author-signature {
-      color: #fff;
-      font-size: 14px;
-      background: linear-gradient(to right, #0033A0, #CE1126);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-weight: bold;
-      text-align: center;
-      line-height: 1.3;
+    .paper-ruled::before {
+      content: ''; position: absolute; top: 0; bottom: 0; left: 2.4rem; width: 1.5px;
+      background: rgba(225, 29, 72, 0.15); pointer-events: none;
     }
-    .action-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
+    .paper-holes::after {
+      content: ''; position: absolute; left: 0.55rem; top: 0; bottom: 0; width: 1rem; pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 10%, rgba(15, 23, 42, 0.15) 0 0.26rem, rgba(15, 23, 42, 0.05) 0.34rem, transparent 0.46rem),
+        radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.15) 0 0.26rem, rgba(15, 23, 42, 0.05) 0.34rem, transparent 0.46rem),
+        radial-gradient(circle at 50% 90%, rgba(15, 23, 42, 0.15) 0 0.26rem, rgba(15, 23, 42, 0.05) 0.34rem, transparent 0.46rem);
+      background-repeat: no-repeat;
     }
-    .action-buttons button {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 6px;
-      border: none;
-      color: white;
-      font-weight: 600;
-      cursor: pointer;
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; position: relative; z-index: 1; }
+    @media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+
+    header.paper { margin-top: 1.5rem; overflow: hidden; }
+    .header-grid { display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 1024px) { .header-grid { grid-template-columns: 1.15fr 0.85fr; } }
+
+    .header-left { padding: 1.5rem; }
+    @media (min-width: 640px) { .header-left { padding: 2rem; } }
+
+    .header-tag { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-soft); }
+    .header-flag-emoji { font-size: 18px; line-height: 1; }
+
+    h1 { margin-top: 0.75rem; font-family: 'Yeseva One', Georgia, serif; font-size: 1.85rem; line-height: 1.1; color: var(--ink); }
+    @media (min-width: 640px) { h1 { font-size: 2.45rem; } }
+    h1 .accent { color: var(--flag-red); position: relative; display: inline-block; }
+    h1 .accent::after {
+      content: ''; position: absolute; bottom: -6px; left: 0; right: 0; height: 8px;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 8' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6C30 2 62 2 118 5' stroke='%23e11d48' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+      background-size: 100% 100%;
+    }
+    .header-desc { margin-top: 0.875rem; max-width: 32rem; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+    .header-desc strong { font-weight: 600; color: var(--ink); }
+
+    .header-right {
+      display: flex; flex-direction: column; gap: 1.25rem; padding: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    @media (min-width: 640px) { .header-right { padding: 1.75rem; } }
+    @media (min-width: 1024px) {
+      .header-right { border-left: 1px solid #e2e8f0; border-top: none; border-radius: 0 11px 11px 0; }
+    }
+    .author-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--amber); }
+    .author-name { margin-top: 0.375rem; font-family: 'Yeseva One', Georgia, serif; font-size: 1.45rem; line-height: 1.2; color: var(--ink); }
+    .author-desc { margin-top: 0.25rem; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
+
+    .links-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--ink-soft); }
+    .links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.375rem; }
+    .link-btn {
+      display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.625rem;
+      border-radius: 0.5rem; border: 1px solid #e2e8f0;
+      background: var(--paper-deep); color: var(--ink);
+      font-size: 11.5px; font-weight: 600; line-height: 1.2;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .link-btn:hover { transform: translateY(-2px); border-color: #cbd5e1; background: #e2e8f0; box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.1); }
+    .link-btn.current { border-color: var(--leaf); background: rgba(13, 148, 136, 0.1); color: var(--leaf); }
+    .link-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .workflow { margin-top: 1.5rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; background: #ffffff; padding: 1rem 1.25rem; }
+    .workflow ol { display: flex; flex-direction: column; gap: 0.75rem; list-style: none; }
+    @media (min-width: 640px) { .workflow ol { flex-direction: row; align-items: center; } }
+    .workflow li { display: flex; align-items: center; gap: 0.75rem; }
+    @media (min-width: 640px) { .workflow li { flex: 1; } }
+    .workflow .step-num { font-family: 'Yeseva One', Georgia, serif; font-size: 1.5rem; line-height: 1; color: var(--amber); }
+    .workflow .step-text { font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+    .workflow .step-arrow { display: none; margin-left: auto; color: #cbd5e1; }
+    @media (min-width: 640px) { .workflow .step-arrow { display: block; } }
+
+    .main-grid { margin-top: 1.5rem; display: grid; gap: 1.5rem; align-items: start; }
+    @media (min-width: 1024px) { .main-grid { grid-template-columns: minmax(0,1fr) 400px; } }
+
+    form.paper { overflow: hidden; }
+    .section { padding: 1.5rem 1.25rem; }
+    @media (min-width: 640px) { .section { padding: 1.5rem 1.75rem; padding-left: 3.5rem; } }
+    .section + .section { border-top: 1px dashed #e2e8f0; }
+
+    .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .section-num {
+      display: flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; flex-shrink: 0;
+      border: 2px solid rgba(225, 29, 72, 0.3); background: rgba(225, 29, 72, 0.05);
+      border-radius: 0.375rem; font-family: 'Yeseva One', Georgia, serif; font-size: 0.875rem;
+      color: var(--flag-red); transform: rotate(-3deg);
+      transition: transform 0.3s;
+    }
+    .section-header:hover .section-num { transform: rotate(0deg); }
+    .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink); }
+    @media (min-width: 640px) { .section-title { font-size: 14px; } }
+    .section-line { height: 1px; flex: 1; background: #e2e8f0; }
+
+    .field-group { margin-bottom: 1rem; }
+    .field-label { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.375rem; }
+    .field-label-text { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .field-hint { font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+
+    .fields-2col { display: grid; gap: 1rem; }
+    @media (min-width: 640px) { .fields-2col { grid-template-columns: 1fr 1fr; } }
+
+    .input, .textarea, .select {
+      width: 100%; padding: 0.625rem 0.875rem;
+      border: 2px solid #e2e8f0; border-radius: 0.5rem;
+      background: #ffffff; color: var(--ink);
+      font-family: inherit; font-size: 15px;
+      outline: none; transition: all 0.2s;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--leaf); background: #ffffff; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
+    .textarea { min-height: 7rem; resize: vertical; line-height: 1.6; }
+    .select { appearance: none; padding-right: 2.4rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.8rem center; }
+
+    .segmented { display: flex; border-radius: 0.5rem; border: 1px solid #e2e8f0; background: var(--paper-deep); padding: 0.25rem; }
+    .segmented button {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.5rem 0.75rem; border-radius: 0.375rem;
+      font-size: 14px; font-weight: 600; color: var(--ink-soft);
+      background: transparent; border: none; cursor: pointer;
       transition: all 0.2s;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     }
-    .action-buttons button:active { transform: scale(0.95); }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: var(--white);
-      padding: 25px;
-      border-radius: 16px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    .segmented button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0; }
+
+    .grade-grid { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+    .grade-btn {
+      height: 2.25rem; min-width: 2.25rem; flex: 1;
+      border: 1.5px solid #e2e8f0; border-radius: 0.5rem;
+      background: #ffffff; color: var(--ink);
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
     }
-    h1 {
-      color: var(--primary);
-      text-align: center;
-      margin-bottom: 10px;
-      font-size: 22px;
-      line-height: 1.3;
+    .grade-btn:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+    .grade-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2); }
+
+    .style-cards { display: grid; gap: 0.5rem; }
+    @media (min-width: 640px) { .style-cards { grid-template-columns: 1fr 1fr; } }
+    .style-card {
+      padding: 0.75rem 0.875rem; border: 2px solid #e2e8f0;
+      border-radius: 0.5rem; background: #ffffff;
+      cursor: pointer; text-align: left; transition: all 0.2s;
     }
-    .subtitle {
-      text-align: center;
-      color: #666;
-      margin-bottom: 20px;
-      font-size: 15px;
-    }
-    h2 {
-      color: var(--primary);
-      margin: 20px 0 12px;
-      font-size: 18px;
-      border-bottom: 3px solid var(--accent-blue);
-      padding-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .form-group { margin-bottom: 16px; }
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 14px;
-    }
-    textarea, select, input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 12px;
-      border: 2px solid #ddd;
-      border-radius: 10px;
-      font-size: 15px;
-      background: #fff;
-      font-family: inherit;
-      transition: border-color 0.3s;
-    }
-    textarea:focus, select:focus, input:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-    }
-    textarea { min-height: 100px; resize: vertical; }
-    
-    .params-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    
-    .checkbox-item, .radio-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #f0f8ff;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-    .checkbox-item input, .radio-item input { margin: 0; }
-    
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 15px;
-      margin: 15px 0;
-    }
-    .setting-card {
-      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-      border: 1px solid #90caf9;
-      border-radius: 12px;
-      padding: 15px;
-    }
-    .setting-card h3 {
-      color: var(--primary);
-      font-size: 16px;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid rgba(0,0,0,0.1);
-    }
-    .option-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .option-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
+    .style-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.1); }
+    .style-card[aria-pressed="true"] { border-color: var(--leaf); background: rgba(13, 148, 136, 0.06); }
+    .style-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .style-card-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .style-card-check {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cbd5e1;
+      background: white; display: flex; align-items: center; justify-content: center;
       transition: all 0.2s;
-      font-size: 14px;
     }
-    .option-item:hover { background: #f0f8ff; }
-    .option-item input { margin: 0; }
-    
-    .button-group {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-top: 25px;
+    .style-card[aria-pressed="true"] .style-card-check { border-color: var(--leaf); background: var(--leaf); color: white; }
+    .style-card-desc { margin-top: 0.125rem; font-size: 12px; line-height: 1.35; color: var(--ink-soft); }
+
+    .a4-mini-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .a4-mini {
+      position: relative; background: white; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+      transition: all 0.5s; padding: 0.375rem;
     }
-    .button-group button {
-      padding: 14px 18px;
-      font-size: 15px;
-      border-radius: 10px;
-      font-weight: bold;
-      cursor: pointer;
-      border: none;
-      color: white;
-      transition: all 0.3s;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      line-height: 1.3;
+    .a4-mini.portrait { width: 88px; height: 120px; }
+    .a4-mini.landscape { width: 120px; height: 88px; }
+    .a4-mini.child { border: 3px solid transparent; border-image: linear-gradient(135deg, #e11d48, #d97706, #0d9488) 1; }
+    .a4-mini.academic { border: 2px solid #cbd5e1; }
+    .a4-mini-title { height: 6px; border-radius: 999px; margin-bottom: 0.375rem; }
+    .a4-mini.child .a4-mini-title { width: 75%; background: rgba(225, 29, 72, 0.7); }
+    .a4-mini.academic .a4-mini-title { width: 66%; background: rgba(15, 23, 42, 0.6); }
+    .a4-mini-sub { height: 4px; width: 50%; border-radius: 999px; margin-bottom: 0.375rem; }
+    .a4-mini.child .a4-mini-sub { background: rgba(217, 119, 6, 0.6); }
+    .a4-mini.academic .a4-mini-sub { background: rgba(15, 23, 42, 0.25); }
+    .a4-mini-tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .a4-mini-task { height: 8px; border-radius: 2px; transition: background 0.3s; }
+    .a4-mini.child .a4-mini-task:nth-child(3n+1) { background: rgba(217, 119, 6, 0.7); }
+    .a4-mini.child .a4-mini-task:nth-child(3n+2) { background: rgba(20, 184, 166, 0.6); }
+    .a4-mini.child .a4-mini-task:nth-child(3n) { background: rgba(225, 29, 72, 0.45); }
+    .a4-mini.academic .a4-mini-task { background: rgba(15, 23, 42, 0.15); }
+    .a4-mini-empty {
+      margin-top: 0.25rem; border: 1px dashed; border-radius: 2px;
+      padding: 0.25rem; text-align: center; font-size: 7px; font-weight: 600; line-height: 1.2;
     }
-    .button-group button:active:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    .a4-mini.child .a4-mini-empty { border-color: rgba(225, 29, 72, 0.4); color: rgba(225, 29, 72, 0.6); }
+    .a4-mini.academic .a4-mini-empty { border-color: rgba(15, 23, 42, 0.25); color: rgba(15, 23, 42, 0.4); }
+    .a4-mini-footer { position: absolute; bottom: 0.25rem; left: 0.375rem; right: 0.375rem; height: 3px; border-radius: 999px; }
+    .a4-mini.child .a4-mini-footer { background: rgba(13, 148, 136, 0.5); }
+    .a4-mini.academic .a4-mini-footer { background: rgba(15, 23, 42, 0.2); }
+    .a4-mini-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 0.75rem; border: 1.5px solid #e2e8f0;
+      border-radius: 0.5rem; background: #ffffff;
+      color: var(--ink); font-size: 13.5px; font-weight: 500; line-height: 1.2;
+      cursor: pointer; transition: all 0.2s; text-align: left;
     }
-    .button-group button:disabled {
-      opacity: 0.5;
+    .chip:hover { transform: translateY(-2px); box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.1); }
+    .chip-check {
+      width: 16px; height: 16px; flex-shrink: 0; border-radius: 5px;
+      border: 1.5px solid #cbd5e1; background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      color: transparent; transition: all 0.2s;
+    }
+    .chip[aria-pressed="true"].chip-red { border-color: var(--flag-red); background: var(--flag-red); color: white; box-shadow: 0 6px 16px -6px rgba(225, 29, 72, 0.4); }
+    .chip[aria-pressed="true"].chip-green { border-color: var(--leaf); background: var(--leaf); color: white; box-shadow: 0 6px 16px -6px rgba(13, 148, 136, 0.4); }
+    .chip[aria-pressed="true"].chip-amber { border-color: var(--amber); background: var(--amber); color: white; box-shadow: 0 6px 16px -6px rgba(217, 119, 6, 0.4); }
+    .chip[aria-pressed="true"] .chip-check { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.2); color: white; }
+    .chip[aria-pressed="true"] .chip-check svg { transform: scale(1); }
+    .chip .chip-check svg { transform: scale(0.5); opacity: 0; transition: all 0.2s; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.625rem; align-items: center; padding: 1.25rem; border-top: 1px dashed #e2e8f0; }
+    @media (min-width: 640px) { .actions { padding: 1.25rem 1.75rem; padding-left: 3.5rem; } }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.75rem 1.25rem; border: none; border-radius: 0.5rem;
+      background: var(--flag-red); color: white;
+      font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      cursor: pointer; box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.4);
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--flag-red-deep); box-shadow: 0 12px 28px -6px rgba(225, 29, 72, 0.5); }
+    .btn-primary:disabled {
+      background: #cbd5e1;
       cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
     }
-    #generateBtn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-    #copyBtn { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-    #openQwenBtn { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
-    #downloadBtn { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: #1a1a1a; }
-    
-    .tip-box {
-      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-      padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 15px;
-      font-size: 14px;
-      border-left: 4px solid var(--accent-orange);
-      font-weight: 600;
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.625rem 1rem; border: 2px solid #e2e8f0; border-radius: 0.5rem;
+      background: #ffffff; color: var(--ink-soft);
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s;
     }
-    
-    .notification {
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      left: 10px;
-      padding: 15px;
-      border-radius: 10px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-      display: none;
-      z-index: 1000;
-      animation: slideIn 0.3s;
-      font-weight: 600;
-      text-align: center;
+    .btn-secondary:hover { transform: translateY(-2px); border-color: #cbd5e1; color: var(--ink); background: var(--paper-deep); }
+    .actions-hint { font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+    @media (min-width: 640px) { .actions-hint { margin-left: auto; } }
+
+    .preview-panel {
+      position: relative; border-radius: 0.75rem; overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
     }
-    @keyframes slideIn {
-      from { transform: translateY(-100px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    @media (min-width: 1024px) { .preview-panel { position: sticky; top: 1.25rem; } }
+
+    .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; border-bottom: 1px solid #e2e8f0; }
+    .preview-title { font-family: 'Yeseva One', Georgia, serif; font-size: 1.125rem; line-height: 1; color: var(--ink); }
+    .preview-sub { margin-top: 0.25rem; font-size: 11px; color: var(--ink-soft); }
+    .preview-live {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      padding: 0.25rem 0.625rem; border-radius: 999px;
+      border: 1px solid rgba(20, 184, 166, 0.3); background: rgba(20, 184, 166, 0.1);
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em;
+      color: var(--leaf);
     }
-    .notification.success { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
-    .notification.error { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
-    
-    footer {
-      text-align: center;
-      margin-top: 25px;
-      color: #fff;
-      font-size: 13px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--leaf); animation: live-pulse 2.2s infinite; }
+    @keyframes live-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.45); } 70% { box-shadow: 0 0 0 6px rgba(20, 184, 166, 0); } }
+
+    .preview-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+    .stat { padding: 0.5rem 0.75rem; background: #ffffff; }
+    .stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); }
+    .stat-value { font-family: 'Yeseva One', Georgia, serif; font-size: 1rem; line-height: 1.2; color: var(--ink); }
+    .stat-value.accent { color: var(--flag-red); }
+
+    .preview-warnings { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .warning {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+      font-size: 11.5px; font-weight: 500; line-height: 1.35;
     }
-    
-    @media (max-width: 768px) {
-      body { padding: 5px; }
-      .container { padding: 15px; }
-      h1 { font-size: 20px; }
-      .params-grid { grid-template-columns: 1fr; }
-      .button-group { grid-template-columns: 1fr; }
-      .action-buttons { gap: 4px; }
-      .action-buttons button { font-size: 11px; padding: 5px 8px; }
-      .settings-grid { grid-template-columns: 1fr; }
+    .warning.red { border: 1px solid rgba(225, 29, 72, 0.3); background: rgba(225, 29, 72, 0.05); color: #9f1239; }
+    .warning.amber { border: 1px solid rgba(217, 119, 6, 0.3); background: rgba(217, 119, 6, 0.05); color: #92400e; }
+
+    .preview-content {
+      max-height: 44vh; overflow-y: auto; padding: 0.875rem 1rem;
+      scrollbar-width: thin; scrollbar-color: rgba(217, 119, 6, 0.45) #f1f5f9;
     }
-    
-    @media (max-width: 480px) {
-      .top-bar { padding: 10px; }
-      .author-signature { font-size: 13px; }
-      h1 { font-size: 18px; }
-      .subtitle { font-size: 14px; }
-      textarea, select, input[type="text"] { font-size: 14px; padding: 10px; }
-      .checkbox-item, .radio-item { font-size: 13px; padding: 8px; }
+    @media (min-width: 1024px) { .preview-content { max-height: 38vh; } }
+    .preview-content::-webkit-scrollbar { width: 8px; }
+    .preview-content::-webkit-scrollbar-thumb { background: rgba(217, 119, 6, 0.4); border-radius: 999px; }
+    .preview-content::-webkit-scrollbar-track { background: #f1f5f9; }
+
+    .prompt-lead { white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; line-height: 1.6; color: #b45309; }
+    .prompt-section { margin-top: 1rem; }
+    .prompt-section:first-child { margin-top: 0; }
+    .prompt-section-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.375rem; }
+    .prompt-section-diamond { width: 8px; height: 8px; background: var(--flag-red); transform: rotate(45deg); }
+    .prompt-section-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--flag-red); }
+    .prompt-section-line { height: 1px; flex: 1; background: #e2e8f0; }
+    .prompt-section-body { white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.6; color: var(--ink); }
+
+    .preview-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.875rem; border-top: 1px solid #e2e8f0; }
+    .preview-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.625rem 0.75rem; border: none; border-radius: 0.5rem;
+      font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s;
     }
-    
-    @media print {
-      body { background: white !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .container { box-shadow: none !important; border: none !important; }
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .preview-btn:hover { transform: translateY(-2px); }
+    .preview-btn.copy { background: var(--amber); color: white; box-shadow: 0 8px 20px -6px rgba(217, 119, 6, 0.4); }
+    .preview-btn.copy:hover { background: #b45309; }
+    .preview-btn.copy.copied { background: var(--leaf); color: white; }
+    .preview-btn.qwen { background: var(--leaf); color: white; box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.4); }
+    .preview-btn.qwen:hover { background: #0f766e; }
+    .preview-btn.deepseek { background: var(--ink); color: white; box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.4); }
+    .preview-btn.deepseek:hover { background: #1e293b; }
+    .preview-btn.txt { background: transparent; border: 1px solid #e2e8f0; color: var(--ink-soft); font-size: 12px; }
+    .preview-btn.txt:hover { background: #f8fafc; color: var(--ink); }
+
+    .download-section { margin-top: 2rem; overflow: hidden; }
+    .download-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 1.5rem 1.25rem 0; }
+    @media (min-width: 640px) { .download-head { padding: 1.5rem 1.75rem 0; } }
+    .download-head h2 { font-family: 'Yeseva One', Georgia, serif; font-size: 1.25rem; color: var(--ink); }
+    @media (min-width: 640px) { .download-head h2 { font-size: 1.5rem; } }
+    .download-desc { padding: 0.5rem 1.25rem 0; max-width: 48rem; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+    @media (min-width: 640px) { .download-desc { padding: 0.5rem 1.75rem 0; } }
+    .download-desc code { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--paper-deep); padding: 0.125rem 0.375rem; border-radius: 0.25rem; color: var(--ink); }
+    .download-grid { display: grid; gap: 1.25rem; padding: 1rem 1.25rem 1.5rem; }
+    @media (min-width: 640px) { .download-grid { padding: 1rem 1.75rem 1.5rem; } }
+    @media (min-width: 1024px) { .download-grid { grid-template-columns: 1fr 300px; } }
+    .download-textarea {
+      height: 14rem; width: 100%; resize: vertical;
+      padding: 0.875rem; border: 2px solid #e2e8f0; border-radius: 0.5rem;
+      background: #ffffff; color: var(--ink);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5;
+      outline: none; transition: all 0.2s;
+    }
+    .download-textarea:focus { border-color: var(--leaf); background: #ffffff; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12); }
+    .download-meta { margin-top: 0.375rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+    .download-clear { font-weight: 600; color: var(--flag-red); background: none; border: none; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+    .download-clear:hover { color: var(--flag-red-deep); }
+    .download-actions { display: flex; flex-direction: column; gap: 0.625rem; }
+    .download-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.75rem 1rem; border-radius: 0.5rem;
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .download-btn:hover { transform: translateY(-2px); }
+    .download-btn.primary { background: var(--leaf); color: white; border: none; box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.4); }
+    .download-btn.primary:hover { background: #0f766e; }
+    .download-tip { margin-top: 0.25rem; padding: 0.875rem; border: 1px solid #e2e8f0; background: var(--paper-deep); border-radius: 0.5rem; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
+    .download-tip strong { font-weight: 700; color: var(--ink); }
+    .download-tip kbd { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; padding: 0.125rem 0.375rem; border: 1px solid #cbd5e1; background: #ffffff; border-radius: 0.25rem; }
+
+    footer { margin-top: 3rem; position: relative; z-index: 1; }
+    footer .footer-inner { border-top: 1px solid #e2e8f0; background: #ffffff; }
+    .footer-content { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 1.75rem 1rem; text-align: center; }
+    .footer-flag-emoji { font-size: 32px; line-height: 1; }
+    .footer-author { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .footer-tagline { font-size: 12px; color: var(--ink-soft); }
+    .footer-links { margin-top: 0.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; }
+    .footer-links a { font-size: 11.5px; font-weight: 500; color: var(--ink-soft); text-decoration: none; transition: all 0.2s; }
+    .footer-links a:hover { color: var(--flag-red); text-decoration: underline; text-underline-offset: 4px; }
+
+    .toasts { position: fixed; top: 1rem; right: 1rem; z-index: 100; display: flex; flex-direction: column; gap: 0.5rem; width: min(92vw, 350px); }
+    .toast {
+      display: flex; align-items: flex-start; gap: 0.625rem;
+      padding: 0.75rem 1rem; border-radius: 0.5rem;
+      font-size: 13px; font-weight: 600; line-height: 1.35;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.15);
+      animation: toast-in 0.3s cubic-bezier(0.2,0.9,0.3,1.3) both;
+    }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(-12px) scale(0.96); } to { opacity: 1; transform: none; } }
+    .toast.success { border: 1px solid rgba(13, 148, 136, 0.3); background: #f0fdfa; color: #134e4a; }
+    .toast.error { border: 1px solid rgba(225, 29, 72, 0.3); background: #fff1f2; color: #9f1239; }
+    .toast.info { border: 1px solid rgba(217, 119, 6, 0.3); background: #fffbeb; color: #92400e; }
+
+    .icon { width: 16px; height: 16px; flex-shrink: 0; }
+    .icon-sm { width: 14px; height: 14px; flex-shrink: 0; }
+    .icon-lg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-
-  <div class="notification" id="notification"></div>
-
-  <div class="top-bar">
-    <div class="author-signature">
-      <div>Ирина Гаевская,</div>
-      <div>учитель начальных классов, Республика Беларусь 🇧🇾</div>
-    </div>
-    <div class="action-buttons">
-      <button style="background:#0088cc;" onclick="window.open('https://t.me/pervyy_zvonok_by', '_blank')">Телеграм</button>
-      <button style="background:#673AB7;" onclick="window.open('https://sites.google.com/view/irynahayeuskaya/главная-страница', '_blank')">Цифровой портфель учителя</button>
-      <button style="background:#2196F3;" onclick="window.open('https://irynah2022-arch.github.io/my.generator.bel/', '_blank')">План-конспект</button>
-      <button style="background:#8BC34A;" onclick="window.open('https://irynah2022-arch.github.io/generator-list/', '_blank')">Рабочий лист</button>
-      <button style="background:#FF9800;" onclick="window.open('https://irynah2022-arch.github.io/generator-vizual/', '_blank')">Наглядный материал</button>
-      <button style="background:#FF5722;" onclick="window.open('https://irynah2022-arch.github.io/generator_interactiv/', '_blank')">Интерактив</button>
-      <button style="background:#795548;" onclick="window.open('https://e-padruchnik.adu.by/', '_blank')">Электронные учебники</button>
-      <button style="background:#009688;" onclick="window.open('https://eior.by/', '_blank')">EIOR.by</button>
-    </div>
-  </div>
+  <div class="bg-layer"></div>
+  <div class="toasts" id="toasts"></div>
+  <div class="ornament"></div>
 
   <div class="container">
-    <h1>🎓 Помощник учителя Беларуси — генератор промптов для рабочего листа учащегося</h1>
-    <p class="subtitle">Рабочие листы для вашего урока!</p>
-
-    <div class="tip-box">
-      💡 Отметьте необходимые параметры!
-    </div>
-
-    <div class="form-group">
-      <label for="worksheetLanguage">🌐 Язык обучения:</label>
-      <select id="worksheetLanguage">
-        <option value="ru">Русский язык</option>
-        <option value="be">Беларуская мова</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="subject">📚 Предмет:</label>
-      <select id="subject">
-        <option value="bel_mova">Беларуская мова</option>
-        <option value="bel_lit">Беларуская літаратура</option>
-        <option value="obuch_chtenie">Обучение грамоте (чтение)</option>
-        <option value="obuch_pismo">Обучение грамоте (письмо)</option>
-        <option value="rus_yaz">Русский язык</option>
-        <option value="rus_lit">Русская литература</option>
-        <option value="angl_yaz">Английский язык</option>
-        <option value="nem_yaz">Немецкий язык</option>
-        <option value="fr_yaz">Французский язык</option>
-        <option value="matem">Математика</option>
-        <option value="chel_mir">Человек и мир</option>
-        <option value="izo">Изобразительное искусство</option>
-        <option value="trud">Трудовое обучение</option>
-        <option value="muzyka">Музыка</option>
-        <option value="informatika">Информатика</option>
-        <option value="vsem_ist">Всемирная история</option>
-        <option value="ist_bel_context">История Беларуси в контексте всемирной истории</option>
-        <option value="ist_bel">История Беларуси</option>
-        <option value="obshestvo">Обществоведение</option>
-        <option value="geografiya">География</option>
-        <option value="biologiya">Биология</option>
-        <option value="fizika">Физика</option>
-        <option value="astronomiya">Астрономия</option>
-        <option value="himiya">Химия</option>
-        <option value="iskusstvo">Искусство</option>
-        <option value="cherchenie">Черчение</option>
-        <option value="obzh">Основы безопасности жизнедеятельности</option>
-        <option value="fizkultura">Физическая культура и здоровье</option>
-        <option value="dopriziv">Допризывная подготовка</option>
-        <option value="medpodgotovka">Медицинская подготовка</option>
-      </select>
-    </div>
-
-    <div class="form-group">
-      <label for="lessonPlan">📝 Тема или план-конспект урока:</label>
-      <textarea id="lessonPlan" placeholder="Пример: Тема — «Формы земной поверхности». Учащиеся знакомятся с горой, холмом, равниной, оврагом..."></textarea>
-    </div>
-
-    <div class="form-group">
-      <label for="grade">🎒 Класс:</label>
-      <select id="grade">
-        <option value="1">1 класс</option>
-        <option value="2">2 класс</option>
-        <option value="3">3 класс</option>
-        <option value="4">4 класс</option>
-        <option value="5">5 класс</option>
-        <option value="6">6 класс</option>
-        <option value="7">7 класс</option>
-        <option value="8">8 класс</option>
-        <option value="9">9 класс</option>
-        <option value="10">10 класс</option>
-        <option value="11">11 класс</option>
-      </select>
-    </div>
-
-    <div class="settings-grid">
-      <div class="setting-card">
-        <h3>📐 Ориентация А4</h3>
-        <div class="option-group">
-          <label class="option-item">
-            <input type="radio" name="orientation" value="portrait" checked>
-            <span>📄 Вертикальная (210×297 мм)</span>
-          </label>
-          <label class="option-item">
-            <input type="radio" name="orientation" value="landscape">
-            <span>📄 Горизонтальная (297×210 мм)</span>
-          </label>
+    <header class="paper">
+      <div class="ornament"></div>
+      <div class="header-grid">
+        <div class="header-left">
+          <div class="header-tag">
+            <span class="header-flag-emoji">🇧🇾</span>
+            Республика Беларусь · 1–11 классы
+          </div>
+          <h1>Помощник <span class="accent">учителя</span> Беларуси</h1>
+          <p class="header-desc">
+            Генератор промптов для <strong>рабочего листа учащегося</strong>: отметьте параметры и получите готовый технический запрос для нейросети.
+          </p>
+        </div>
+        <div class="header-right">
+          <div>
+            <div class="author-label">Автор проекта</div>
+            <div class="author-name">Ирина Гаевская</div>
+            <div class="author-desc">учитель начальных классов · автор генераторов «План-конспект», «Рабочий лист», «Наглядный материал» и «Интерактив»</div>
+          </div>
+          <div>
+            <div class="links-title">Инструменты и ресурсы</div>
+            <div class="links-grid" style="margin-top:0.5rem">
+              <a class="link-btn" href="https://t.me/pervyy_zvonok_by" target="_blank" rel="noopener"><span class="link-dot" style="background:#0088cc"></span>Телеграм</a>
+              <a class="link-btn" href="https://sites.google.com/view/irynahayeuskaya/главная-страница" target="_blank" rel="noopener"><span class="link-dot" style="background:#673AB7"></span>Цифровой портфель</a>
+              <a class="link-btn" href="https://irynah2022-arch.github.io/my.generator.bel/" target="_blank" rel="noopener"><span class="link-dot" style="background:#2196F3"></span>План-конспект</a>
+              <a class="link-btn current" href="#" onclick="return false"><span class="link-dot" style="background:#0d9488"></span>Рабочий лист ✓</a>
+              <a class="link-btn" href="https://irynah2022-arch.github.io/generator-vizual/" target="_blank" rel="noopener"><span class="link-dot" style="background:#d97706"></span>Наглядный материал</a>
+              <a class="link-btn" href="https://irynah2022-arch.github.io/generator_interactiv/" target="_blank" rel="noopener"><span class="link-dot" style="background:#e11d48"></span>Интерактив</a>
+              <a class="link-btn" href="https://e-padruchnik.adu.by/" target="_blank" rel="noopener"><span class="link-dot" style="background:#475569"></span>Учебники</a>
+              <a class="link-btn" href="https://eior.by/" target="_blank" rel="noopener"><span class="link-dot" style="background:#0d9488"></span>EIOR.by</a>
+            </div>
+          </div>
         </div>
       </div>
+    </header>
 
-      <div class="setting-card">
-        <h3>🎨 Стиль</h3>
-        <div class="option-group">
-          <label class="option-item">
-            <input type="radio" name="style" value="child" checked>
-            <span>🎈 Детский (яркий, с эмодзи)</span>
-          </label>
-          <label class="option-item">
-            <input type="radio" name="style" value="academic">
-            <span>🎓 Академический (чистый)</span>
-          </label>
+    <div class="workflow">
+      <ol>
+        <li><span class="step-num">1</span><span class="step-text">Заполните параметры урока в форме</span><svg class="step-arrow icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></li>
+        <li><span class="step-num">2</span><span class="step-text">Скопируйте готовый промпт</span><svg class="step-arrow icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></li>
+        <li><span class="step-num">3</span><span class="step-text">Вставьте его в Qwen или DeepSeek — получите HTML</span><svg class="step-arrow icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></li>
+        <li><span class="step-num">4</span><span class="step-text">Откройте в браузере и распечатайте</span></li>
+      </ol>
+    </div>
+
+    <div class="main-grid">
+      <form class="paper paper-ruled paper-holes" id="mainForm" onsubmit="return false">
+        <div class="section">
+          <div class="section-header">
+            <span class="section-num">01</span>
+            <span class="section-title">Урок</span>
+            <span class="section-line"></span>
+          </div>
+          <div class="fields-2col">
+            <div class="field-group">
+              <div class="field-label"><span class="field-label-text">Язык обучения</span></div>
+              <div class="segmented" id="langSegmented">
+                <button type="button" data-value="ru" aria-pressed="true">Русский язык</button>
+                <button type="button" data-value="be" aria-pressed="false">Беларуская мова</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span class="field-label-text">Класс</span><span class="field-hint" id="gradeHint">1 класс</span></div>
+              <div class="grade-grid" id="gradeGrid"></div>
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span class="field-label-text">Предмет</span><span class="field-hint">30 предметов школьной программы РБ</span></div>
+            <select class="select" id="subjectSelect"></select>
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span class="field-label-text">Тема или план-конспект урока</span></div>
+            <textarea class="textarea" id="lessonPlan" placeholder="Пример: Тема — «Формы земной поверхности». Учащиеся знакомятся с горой, холмом, равниной, оврагом..."></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span class="section-num">02</span>
+            <span class="section-title">Лист А4</span>
+            <span class="section-line"></span>
+          </div>
+          <div style="display:flex;gap:1.25rem;align-items:flex-start;flex-wrap:wrap">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1rem">
+              <div class="field-group">
+                <div class="field-label"><span class="field-label-text">Ориентация</span></div>
+                <div class="segmented" id="orientSegmented">
+                  <button type="button" data-value="portrait" aria-pressed="true">
+                    <span style="display:inline-block;height:18px;width:14px;border:2px solid currentColor;border-radius:2px"></span>
+                    Книжная · 210×297
+                  </button>
+                  <button type="button" data-value="landscape" aria-pressed="false">
+                    <span style="display:inline-block;height:14px;width:18px;border:2px solid currentColor;border-radius:2px"></span>
+                    Альбомная · 297×210
+                  </button>
+                </div>
+              </div>
+              <div class="field-group">
+                <div class="field-label"><span class="field-label-text">Стиль оформления</span></div>
+                <div class="style-cards" id="styleCards">
+                  <button type="button" class="style-card" data-value="child" aria-pressed="true">
+                    <div class="style-card-head"><span class="style-card-title">Детский</span><span class="style-card-check"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
+                    <div class="style-card-desc">яркий, с эмодзи, красочный</div>
+                  </button>
+                  <button type="button" class="style-card" data-value="academic" aria-pressed="false">
+                    <div class="style-card-head"><span class="style-card-title">Академический</span><span class="style-card-check"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span></div>
+                    <div class="style-card-desc">чистый, строгий, без эмодзи</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="a4-mini-wrap">
+              <div class="a4-mini portrait child" id="a4Mini"></div>
+              <span class="a4-mini-label">живой макет листа</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span class="section-num">03</span>
+            <span class="section-title">Цель рабочего листа</span>
+            <span class="section-line"></span>
+          </div>
+          <div class="chips" id="goalsChips"></div>
+          <input class="input" id="otherGoal" placeholder="Другое: своя цель…" style="margin-top:0.75rem;font-size:14px">
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span class="section-num">04</span>
+            <span class="section-title">Типы заданий</span>
+            <span class="section-line"></span>
+            <span class="stamp green" id="tasksStamp" style="display:inline-block; padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid rgba(13,148,136,0.3); background: rgba(13,148,136,0.06); color: var(--leaf);">заданий: 0</span>
+          </div>
+          <p style="margin-top:-0.5rem;margin-bottom:0.75rem;font-size:12px;font-weight:500;color:var(--ink-soft)">Количество заданий в промпте считается автоматически: сколько типов отмечено — столько заданий и будет.</p>
+          <div class="chips" id="taskTypesChips"></div>
+          <input class="input" id="otherTaskType" placeholder="Другое: свой тип задания (считается как +1)…" style="margin-top:0.75rem;font-size:14px">
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <span class="section-num">05</span>
+            <span class="section-title">Особые пожелания</span>
+            <span class="section-line"></span>
+          </div>
+          <div class="chips" id="extrasChips"></div>
+          <input class="input" id="otherExtra" placeholder="Другое: своё пожелание…" style="margin-top:0.75rem;font-size:14px">
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" id="generateBtn" disabled>
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 13.8 7.2 18.5 9 13.8 10.8 12 15.5 10.2 10.8 5.5 9 10.2 7.2z"/><path d="m19 14.5.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/><path d="M5 17v4M3 19h4"/></svg>
+            Сгенерировать промпт
+          </button>
+          <button type="button" class="btn-secondary" id="resetBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H8.5l-5-5a2 2 0 0 1 0-2.8l8.2-8.2a2 2 0 0 1 2.8 0l4.9 4.9a2 2 0 0 1 0 2.8L11 20"/><path d="m6 12 6 6"/></svg>
+            Очистить форму
+          </button>
+          <span class="actions-hint">Промпт справа обновляется автоматически</span>
+        </div>
+      </form>
+
+      <aside class="preview-panel" id="previewPanel">
+        <div class="preview-head">
+          <div>
+            <div class="preview-title">Промпт для ИИ</div>
+            <div class="preview-sub">Qwen, DeepSeek (или других нейросетей)</div>
+          </div>
+          <span class="preview-live"><span class="live-dot"></span>live</span>
+        </div>
+        <div class="preview-stats" id="previewStats"></div>
+        <div class="preview-warnings" id="previewWarnings"></div>
+        <div class="preview-content" id="previewContent"></div>
+        <div class="preview-actions">
+          <button type="button" class="preview-btn copy" id="copyBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Скопировать
+          </button>
+          <button type="button" class="preview-btn qwen" id="qwenBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8.5 4h7"/><path d="M9 13h.01M15 13h.01M9 17h6"/></svg>
+            Открыть Qwen
+          </button>
+          <button type="button" class="preview-btn deepseek" id="deepseekBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/><path d="M2 17c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/><path d="M2 7c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/></svg>
+            Открыть DeepSeek
+          </button>
+          <button type="button" class="preview-btn txt" id="downloadTxtBtn">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+            Скачать (.txt)
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="paper download-section">
+      <div class="download-head">
+        <span class="section-num" style="border-color:rgba(13,148,136,0.3);background:rgba(13,148,136,0.06);color:var(--leaf)">✓</span>
+        <h2>Финальный шаг — скачать готовый лист</h2>
+      </div>
+      <p class="download-desc">
+        Когда нейросеть выдаст HTML-код рабочего листа, вставьте его сюда. Файл скачается под именем <code>рабочий-лист-….html</code> — останется открыть его в браузере и распечатать (Ctrl+P).
+      </p>
+      <div class="download-grid">
+        <div>
+          <textarea class="download-textarea" id="htmlCode" placeholder="<!DOCTYPE html>…вставьте сюда HTML, который сгенерировала нейросеть…" spellcheck="false"></textarea>
+          <div class="download-meta">
+            <span id="htmlMeta">Поле пока пустое</span>
+            <button type="button" class="download-clear" id="clearHtmlBtn" style="display:none">очистить поле</button>
+          </div>
+        </div>
+        <div class="download-actions">
+          <button type="button" class="download-btn primary" id="downloadHtmlBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Скачать HTML-файл
+          </button>
+          <button type="button" class="download-btn secondary" id="previewHtmlBtn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            Предпросмотр листа
+          </button>
+          <div class="download-tip">
+            <strong>Совет:</strong> откройте скачанный файл в браузере и нажмите <kbd>Ctrl</kbd> <kbd>P</kbd> — лист уже свёрстан ровно под один лист А4.
+          </div>
         </div>
       </div>
-    </div>
-
-    <h2>🎯 Цель рабочего листа</h2>
-    <div class="params-grid" id="goals">
-      <label class="checkbox-item"><input type="checkbox" value="reinforce">Закрепление</label>
-      <label class="checkbox-item"><input type="checkbox" value="test_prep">Подготовка к контрольной</label>
-      <label class="checkbox-item"><input type="checkbox" value="lit_literacy">Читательская грамотность</label>
-      <label class="checkbox-item"><input type="checkbox" value="math_literacy">Математическая грамотность</label>
-      <label class="checkbox-item"><input type="checkbox" value="sci_literacy">Естественнонаучная грамотность</label>
-      <label class="checkbox-item"><input type="checkbox" value="fin_literacy">Финансовая грамотность</label>
-      <label class="checkbox-item" style="grid-column: 1 / -1;">
-        Другое: <input type="text" id="otherGoal" style="margin-left: 8px; padding: 4px 8px; border: 1px solid #ddd; border-radius: 4px; width: 250px;">
-      </label>
-    </div>
-
-    <h2>🧩 Типы заданий</h2>
-    <div class="tip-box">
-      💡 Количество заданий определяется автоматически по числу выбранных типов!
-    </div>
-    <div class="params-grid" id="taskTypes">
-      <label class="checkbox-item"><input type="checkbox" value="multiple_choice">Множественный выбор</label>
-      <label class="checkbox-item"><input type="checkbox" value="short_answer">Краткий ответ</label>
-      <label class="checkbox-item"><input type="checkbox" value="open_ended">Открытый ответ</label>
-      <label class="checkbox-item"><input type="checkbox" value="matching">Сопоставление</label>
-      <label class="checkbox-item"><input type="checkbox" value="fill_blanks">Заполнение пропусков</label>
-      <label class="checkbox-item"><input type="checkbox" value="true_false">Верно/неверно</label>
-      <label class="checkbox-item"><input type="checkbox" value="fill_table">Заполнение таблицы</label>
-      <label class="checkbox-item"><input type="checkbox" value="mini_case">Мини-кейс</label>
-      <label class="checkbox-item"><input type="checkbox" value="drawing">Рисунок или схема</label>
-      <label class="checkbox-item"><input type="checkbox" value="creative_task">Творческое задание</label>
-      <label class="checkbox-item"><input type="checkbox" value="coloring">🖍️ Раскрась (ч/б контур)</label>
-      <label class="checkbox-item" style="grid-column: 1 / -1;">
-        Другое: <input type="text" id="otherTaskType" style="margin-left: 8px; padding: 4px 8px; border: 1px solid #ddd; border-radius: 4px; width: 250px;">
-      </label>
-    </div>
-
-    <h2>✨ Особые пожелания</h2>
-    <div class="params-grid" id="extras">
-      <label class="checkbox-item"><input type="checkbox" value="game_form">Игровая форма</label>
-      <label class="checkbox-item"><input type="checkbox" value="inclusive">Инклюзивный подход</label>
-      <label class="checkbox-item"><input type="checkbox" value="real_life">Связь с жизнью</label>
-      <label class="checkbox-item"><input type="checkbox" value="min_text">Минимум текста</label>
-      <label class="checkbox-item"><input type="checkbox" value="self_check">Самопроверка</label>
-      <label class="checkbox-item"><input type="checkbox" value="differentiated">Разноуровневые задания</label>
-      <label class="checkbox-item"><input type="checkbox" value="reflection" checked>💭 Рефлексия</label>
-      <label class="checkbox-item"><input type="checkbox" value="grading_scale" checked>⭐ Шкала оценивания</label>
-      <label class="checkbox-item"><input type="checkbox" value="slavic_look" checked>Национальный калорит</label>
-      <label class="checkbox-item" style="grid-column: 1 / -1;">
-        Другое: <input type="text" id="otherExtra" style="margin-left: 8px; padding: 4px 8px; border: 1px solid #ddd; border-radius: 4px; width: 250px;">
-      </label>
-    </div>
-
-    <!-- ДОБАВЛЕННАЯ ИНСТРУКЦИЯ ДЛЯ ПОЛЬЗОВАТЕЛЕЙ -->
-    <div class="tip-box" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-left: 4px solid #4CAF50; margin-top: 20px; text-align: left;">
-      💡 <strong>ВАЖНО ДЛЯ КАЧЕСТВЕННЫХ ИЗОБРАЖЕНИЙ!</strong><br>
-      При переходе на сайт Qwen, чтобы картинки генерировались автоматически и красиво, обязательно нажмите кнопку <strong>«Coder»</strong> в левой боковой панели (или используйте прямую ссылку: <a href="https://coder.qwen.ai" target="_blank" style="color: #1b5e20; font-weight: bold; text-decoration: underline;">coder.qwen.ai</a>).
-    </div>
-    <!-- КОНЕЦ ДОБАВЛЕННОЙ ИНСТРУКЦИИ -->
-
-    <div class="button-group">
-      <button id="generateBtn" onclick="generatePrompt()">🪄 Сгенерировать промпт</button>
-      <button id="copyBtn" onclick="copyPrompt()" disabled>📋 Скопировать</button>
-      <button id="openQwenBtn" onclick="openInQwen()" disabled>🤖 Открыть в Qwen</button>
-      <button id="downloadBtn" onclick="downloadAsHTML()" disabled>💾 Скачать HTML</button>
-    </div>
-
-    <div id="promptOutput" style="display:none;"></div>
-    <div id="htmlOutput" style="display:none;"></div>
-
-    <footer>
-      © Ирина Гаевская, учитель начальных классов, Беларусь 🇧🇾 | 2025
-    </footer>
+    </section>
   </div>
 
+  <footer>
+    <div class="ornament"></div>
+    <div class="footer-inner">
+      <div class="footer-content">
+        <span class="footer-flag-emoji">🇧🇾</span>
+        <p class="footer-author">© Ирина Гаевская, учитель начальных классов, Республика Беларусь 🇧🇾 · 2025</p>
+        <p class="footer-tagline">Рабочие листы для вашего урока · сделано с любовью к школе</p>
+        <div class="footer-links">
+          <a href="https://t.me/pervyy_zvonok_by" target="_blank" rel="noopener">Телеграм</a>
+          <a href="https://sites.google.com/view/irynahayeuskaya/главная-страница" target="_blank" rel="noopener">Цифровой портфель</a>
+          <a href="https://irynah2022-arch.github.io/my.generator.bel/" target="_blank" rel="noopener">План-конспект</a>
+          <a href="https://irynah2022-arch.github.io/generator-list/" target="_blank" rel="noopener">Рабочий лист</a>
+          <a href="https://irynah2022-arch.github.io/generator-vizual/" target="_blank" rel="noopener">Наглядный материал</a>
+          <a href="https://irynah2022-arch.github.io/generator_interactiv/" target="_blank" rel="noopener">Интерактив</a>
+          <a href="https://e-padruchnik.adu.by/" target="_blank" rel="noopener">Учебники</a>
+          <a href="https://eior.by/" target="_blank" rel="noopener">EIOR.by</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
   <script>
+    /* ========== ДАННЫЕ ========== */
     const subjectsRU = {
       bel_mova: "беларускай мове", bel_lit: "беларускай літаратуры",
       obuch_chtenie: "обучению грамоте (чтению)", obuch_pismo: "обучению грамоте (письму)",
@@ -542,7 +759,7 @@
       fill_blanks: "Заполнение пропусков", true_false: "Верно/неверно",
       fill_table: "Заполнение таблицы", mini_case: "Мини-кейс",
       drawing: "Рисунок или схема", creative_task: "Творческое задание",
-      coloring: "Раскрась (ч/б контур)"
+      coloring: "️ Раскрась (ч/б контур)"
     };
     const taskTypesBE = {
       multiple_choice: "Множны выбар", short_answer: "Кароткі адказ",
@@ -553,7 +770,7 @@
       coloring: "Размалюй (ч/б контур)"
     };
 
-    const taskDescriptions = {
+    const taskDescriptionsRU = {
       multiple_choice: "Множественный выбор — вопрос с 3-4 вариантами ответа, один правильный.",
       short_answer: "Краткий ответ — вопрос, на который нужно ответить 1-2 словами.",
       open_ended: "Открытый ответ — развёрнутый ответ с обоснованием.",
@@ -565,6 +782,19 @@
       drawing: "Рисунок/схема — нарисуй по теме.",
       creative_task: "Творческое задание — придумай, сочини, оформи творчески.",
       coloring: "Раскрась — чёрно-белый контурный рисунок + инструкция по раскраске."
+    };
+    const taskDescriptionsBE = {
+      multiple_choice: "Множны выбар — пытанне з 3-4 варыянтамі адказу, адзін правільны.",
+      short_answer: "Кароткі адказ — пытанне, на якое трэба адказаць 1-2 словамі.",
+      open_ended: "Адкрыты адказ — разгорнуты адказ з абгрунтаваннем.",
+      matching: "Супастаўленне — злучы стрэлкамі або напішы нумары пар.",
+      fill_blanks: "Запаўненне прабелаў — тэкст з прабеламі (пункцірныя лініі).",
+      true_false: "Верна/няверна — адзнач кружком правільны адказ.",
+      fill_table: "Запаўненне табліцы — табліца з загалоўкамі і пустымі ячэйкамі.",
+      mini_case: "Міні-кейс — кароткая сітуацыя + 2-3 пытанні.",
+      drawing: "Малюнак/схема — намалюй па тэме.",
+      creative_task: "Творчае заданне — прыдумай, сачыні, аформі творча.",
+      coloring: "Размалюй — чорна-белы контурны малюнак + інструкцыя па размалёўцы."
     };
 
     const extrasRU = {
@@ -584,184 +814,227 @@
 
     const formatSizes = {
       'portrait':  { w: '210mm', h: '297mm', cols: 2 },
-      'landscape': { w: '297mm', h: '210mm', cols: 3 }
+      'landscape': { w: '297mm', h: '210mm', cols: 2 }
     };
 
-    function getContentLanguage(subjectKey, interfaceLang) {
-      const forcedLang = {
-        'bel_mova': 'be', 'bel_lit': 'be',
-        'rus_yaz': 'ru', 'rus_lit': 'ru',
-        'angl_yaz': 'en', 'nem_yaz': 'de', 'fr_yaz': 'fr'
-      };
-      return forcedLang[subjectKey] || interfaceLang;
+    const GOALS_LABELS = { reinforce: "Закрепление", test_prep: "Подготовка к контрольной", lit_literacy: "Читательская грамотность", math_literacy: "Математическая грамотность", sci_literacy: "Естественнонаучная грамотность", fin_literacy: "Финансовая грамотность" };
+    const TASKS_LABELS = { multiple_choice: "Множественный выбор", short_answer: "Краткий ответ", open_ended: "Открытый ответ", matching: "Сопоставление", fill_blanks: "Заполнение пропусков", true_false: "Верно/неверно", fill_table: "Заполнение таблицы", mini_case: "Мини-кейс", drawing: "Рисунок или схема", creative_task: "Творческое задание", coloring: "️ Раскрась (ч/б контур)" };
+    const EXTRAS_LABELS = { game_form: "Игровая форма", inclusive: "Инклюзивный подход", real_life: "Связь с жизнью", min_text: "Минимум текста", self_check: "Самопроверка", differentiated: "Разноуровневые задания", reflection: "💭 Рефлексия", grading_scale: "⭐ Шкала оценивания", slavic_look: "Национальный колорит" };
+
+    const STORAGE_KEY = "by-worksheet-generator-v3";
+    const DEFAULT_STATE = {
+      worksheetLanguage: "ru", subject: "bel_mova", lessonPlan: "", grade: 1,
+      orientation: "portrait", style: "child",
+      goals: [], otherGoal: "",
+      taskTypes: [], otherTaskType: "",
+      extras: ["reflection", "grading_scale", "slavic_look"], otherExtra: "",
+    };
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      } catch {}
+      return { ...DEFAULT_STATE };
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function getLangName(langCode) {
-      const names = {
-        'ru': 'русском', 'be': 'белорусском',
-        'en': 'английском', 'de': 'немецком', 'fr': 'французском'
+    function getPromptLanguage(subjectKey, interfaceLang) {
+      if (subjectKey === 'rus_yaz' || subjectKey === 'rus_lit') return 'ru';
+      if (subjectKey === 'bel_mova' || subjectKey === 'bel_lit') return 'be';
+      return interfaceLang;
+    }
+
+    function getContentLanguage(subjectKey, interfaceLang) {
+      const forcedContentLang = {
+        'rus_yaz': 'ru', 'rus_lit': 'ru',
+        'bel_mova': 'be', 'bel_lit': 'be',
+        'angl_yaz': 'en', 'nem_yaz': 'de', 'fr_yaz': 'fr'
       };
+      return forcedContentLang[subjectKey] || interfaceLang;
+    }
+
+    function getLangNameRu(langCode) {
+      const names = { 'ru': 'русском', 'be': 'белорусском', 'en': 'английском', 'de': 'немецком', 'fr': 'французском' };
       return names[langCode] || 'русском';
     }
 
-    function showNotification(message, type = 'success') {
-      const notif = document.getElementById('notification');
-      notif.textContent = message;
-      notif.className = 'notification ' + type;
-      notif.style.display = 'block';
-      setTimeout(() => { notif.style.display = 'none'; }, 4000);
+    function getLangNameBe(langCode) {
+      const names = { 'ru': 'рускай', 'be': 'беларускай', 'en': 'англійскай', 'de': 'нямецкай', 'fr': 'французскай' };
+      return names[langCode] || 'беларускай';
     }
 
-    function getCheckedKeys(containerId) {
-      const keys = [];
-      document.querySelectorAll(`#${containerId} input[type="checkbox"]:checked`).forEach(cb => {
-        keys.push(cb.value);
-      });
-      return keys;
+    function showToast(msg, kind = "success") {
+      const container = document.getElementById("toasts");
+      const el = document.createElement("div");
+      el.className = `toast ${kind}`;
+      const icon = kind === "error"
+        ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>'
+        : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+      el.innerHTML = icon + `<span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(-8px)"; el.style.transition = "all 0.3s"; setTimeout(() => el.remove(), 300); }, 3500);
     }
 
-    function generatePrompt() {
-      const interfaceLang = document.getElementById('worksheetLanguage').value;
-      const subjectKey = document.getElementById('subject').value;
-      const lessonPlan = document.getElementById('lessonPlan').value.trim();
-      const grade = parseInt(document.getElementById('grade').value);
-      const orientation = document.querySelector('input[name="orientation"]:checked')?.value || 'portrait';
-      const style = document.querySelector('input[name="style"]:checked')?.value || 'child';
-
-      if (!lessonPlan) {
-        showNotification('Пожалуйста, введите тему!', 'error');
-        return;
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove(); return ok;
+        } catch { return false; }
       }
+    }
 
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ========== ГЕНЕРАЦИЯ ПРОМПТА ========== */
+    function buildPrompt() {
+      const interfaceLang = state.worksheetLanguage;
+      const subjectKey = state.subject;
+      const lessonPlan = state.lessonPlan.trim();
+      const grade = state.grade;
+      const orientation = state.orientation;
+      const style = state.style;
+
+      const promptLang = getPromptLanguage(subjectKey, interfaceLang);
       const contentLang = getContentLanguage(subjectKey, interfaceLang);
-      const contentLangName = getLangName(contentLang);
-      const subjectName = interfaceLang === 'be' ? subjectsBE[subjectKey] : subjectsRU[subjectKey];
+      
+      const contentLangName = promptLang === 'be' ? getLangNameBe(contentLang) : getLangNameRu(contentLang);
+      
+      const subjectName = promptLang === 'be' ? subjectsBE[subjectKey] : subjectsRU[subjectKey];
       const fmt = formatSizes[orientation];
 
-      // Цели с описаниями
-      const goalsDict = interfaceLang === 'be' ? goalsDescriptionsBE : goalsDescriptionsRU;
-      const goalsDescriptions = [];
-      document.querySelectorAll('#goals input[type="checkbox"]:checked').forEach(cb => {
-        if (goalsDict[cb.value]) goalsDescriptions.push(goalsDict[cb.value]);
-      });
-      const otherGoal = document.getElementById('otherGoal').value.trim();
-      if (otherGoal) goalsDescriptions.push(otherGoal);
+      const goalsDict = promptLang === 'be' ? goalsDescriptionsBE : goalsDescriptionsRU;
+      const taskTypesDict = promptLang === 'be' ? taskTypesBE : taskTypesRU;
+      const taskDescDict = promptLang === 'be' ? taskDescriptionsBE : taskDescriptionsRU;
+      const extrasDict = promptLang === 'be' ? extrasBE : extrasRU;
 
-      // Автоматический подсчёт количества заданий
-      const taskTypesKeys = getCheckedKeys('taskTypes');
-      const otherTask = document.getElementById('otherTaskType').value.trim();
-      const totalTasks = taskTypesKeys.length + (otherTask ? 1 : 0);
+      const goalsDescriptions = [];
+      state.goals.forEach(g => { if (goalsDict[g]) goalsDescriptions.push(goalsDict[g]); });
+      if (state.otherGoal.trim()) goalsDescriptions.push(state.otherGoal.trim());
+
+      const otherTask = state.otherTaskType.trim();
+      const totalTasks = state.taskTypes.length + (otherTask ? 1 : 0);
 
       const taskTypes = [];
-      const taskTypesDict = interfaceLang === 'be' ? taskTypesBE : taskTypesRU;
-      taskTypesKeys.forEach(key => {
-        if (taskTypesDict[key]) taskTypes.push(taskTypesDict[key]);
-      });
+      state.taskTypes.forEach(k => { if (taskTypesDict[k]) taskTypes.push(taskTypesDict[k]); });
       if (otherTask) taskTypes.push(otherTask);
 
-      const extrasDict = interfaceLang === 'be' ? extrasBE : extrasRU;
       const extras = [];
-      document.querySelectorAll('#extras input[type="checkbox"]:checked').forEach(cb => {
-        if (extrasDict[cb.value]) extras.push(extrasDict[cb.value]);
-      });
-      const otherExtra = document.getElementById('otherExtra').value.trim();
-      if (otherExtra) extras.push(otherExtra);
+      state.extras.forEach(k => { if (extrasDict[k]) extras.push(extrasDict[k]); });
+      if (state.otherExtra.trim()) extras.push(state.otherExtra.trim());
 
-      const hasGradingScale = document.querySelector('input[value="grading_scale"]').checked;
-      const hasSlavicLook = document.querySelector('input[value="slavic_look"]').checked;
-      const hasReflection = document.querySelector('input[value="reflection"]').checked;
+      const hasGradingScale = state.extras.includes("grading_scale");
+      const hasSlavicLook = state.extras.includes("slavic_look");
+      const hasReflection = state.extras.includes("reflection");
 
-      // Стиль и изображения
       let stylePrompt = '';
       let imageStylePrompt = '';
       if (style === 'child') {
-        stylePrompt = 'детский (яркий, с эмодзи, красочный)';
-        imageStylePrompt = 'Качественные изображения в стиле Pixar';
+        stylePrompt = promptLang === 'be' ? 'дзіцячы (яркі, з эмодзі, каляровы)' : 'детский (яркий, с эмодзи, красочный)';
+        imageStylePrompt = promptLang === 'be' ? 'Якасныя выявы ў стылі Pixar' : 'Качественные изображения в стиле Pixar';
       } else {
-        stylePrompt = 'академический (чистый, строгий, без эмодзи, сдержанные цвета)';
-        imageStylePrompt = 'Реалистичные фотографии или академические иллюстрации (НЕ в стиле Pixar!)';
+        stylePrompt = promptLang === 'be' ? 'акадэмічны (чысты, строгі, без эмодзі, стрыманыя колеры)' : 'академический (чистый, строгий, без эмодзи, сдержанные цвета)';
+        imageStylePrompt = promptLang === 'be' ? 'Рэалістычныя фатаграфіі або акадэмічныя ілюстрацыі (НЕ ў стылі Pixar!)' : 'Реалистичные фотографии или академические иллюстрации (НЕ в стиле Pixar!)';
       }
 
       let taskDescriptionsText = '';
-      if (taskTypesKeys.length > 0 || otherTask) {
-        taskDescriptionsText = 'Используй ТОЛЬКО эти типы:\n';
-        taskTypesKeys.forEach(key => {
-          if (taskDescriptions[key]) {
-            taskDescriptionsText += `  • ${taskDescriptions[key]}\n`;
-          }
+      if (state.taskTypes.length > 0 || otherTask) {
+        taskDescriptionsText = (promptLang === 'be' ? 'Выкарыстоўвай ТОЛЬКІ гэтыя тыпы:\n' : 'Используй ТОЛЬКО эти типы:\n');
+        state.taskTypes.forEach(key => {
+          if (taskDescDict[key]) taskDescriptionsText += `  • ${taskDescDict[key]}\n`;
         });
-        if (otherTask) {
-          taskDescriptionsText += `  • ${otherTask} (пользовательский тип)\n`;
-        }
+        if (otherTask) taskDescriptionsText += `  • ${otherTask} (${promptLang === 'be' ? 'карыстальніцкі тып' : 'пользовательский тип'})\n`;
       }
 
-      let prompt = `Ты — учитель-методист Республики Беларусь и талантливый веб-дизайнер.
-Создай рабочий лист А4 по предмету "${subjectName}" для ${grade} класса.
+      const strictLangInstruction = promptLang === 'ru' 
+        ? `ВНИМАНИЕ: Этот промпт написан на русском языке, но ВЕСЬ текст, задания и ответы в рабочем листе должны быть СТРОГО на ${contentLangName} языке.`
+        : `УВАГА: Гэты промпт напісаны на беларускай мове, але УВЕСЬ тэкст, заданні і адказы ў рабочым лісце павінны быць СТРОГА на ${contentLangName} мове.`;
 
-=== ПАРАМЕТРЫ ===
-• Тема: ${lessonPlan}
-• Язык контента: ${contentLangName}
-• Количество заданий: СТРОГО ${totalTasks} заданий
-• Формат: A4 ${orientation === 'portrait' ? 'вертикальный' : 'горизонтальный'}
-• Стиль: ${stylePrompt}
-${goalsDescriptions.length > 0 ? `• Цели:\n  ${goalsDescriptions.join('\n  ')}` : ''}
-${extras.length > 0 ? `• Особенности: ${extras.join(', ')}` : ''}
+      const t = (ru, be) => promptLang === 'be' ? be : ru;
 
-=== 1. ЯЗЫК КОНТЕНТА ===
-– Весь текст рабочего листа — СТРОГО на ${contentLangName} языке.
-– Формулировки точно соответствуют действию: «вставить» → «Вставь», «обвести» → "Обведи" и т.д..
-– Факты о Беларуси — ТОЛЬКО точные, проверенные, соответствуют правде. 
+      const prompt = `${t('Ты — учитель-методист Республики Беларусь и талантливый веб-дизайнер.', 'Ты — настаўнік-метадыст Рэспублікі Беларусь і таленавіты вэб-дызайнер.')}
+${t(`Создай рабочий лист А4 по предмету "${subjectName}" для ${grade} класса.`, `Ствары рабочы ліст А4 па прадмеце "${subjectName}" для ${grade} класа.`)}
 
-=== 2. ГОСУДАРСТВЕННЫЕ СИМВОЛЫ БЕЛАРУСИ — КРИТИЧЕСКИ ВАЖНО! ===
-🚩 ГОСУДАРСТВЕННЫЙ ФЛАГ И ГОСУДАРСТВЕННЫЙ ГЕРБ РЕСПУБЛИКИ БЕЛАРУСЬ генерировать в изображениях только правильные и официальные (если они нужны на изображении):
-✓ Правильный флаг: красно-зелёный с бело-красным орнаментом слева 🇧🇾
-✓ Правильный герб: зелёный контур Беларуси в золотых лучах солнца, красная звезда сверху, венок из колосьев 
-⚠️ ЕСЛИ ИСПОЛЬЗУЕШЬ ДРУГИЕ ИЗОБРАЖЕНИЯ ФЛАГА ИЛИ ГЕРБА — ЭТО ГРУБАЯ ОШИБКА!
+=== ${t('ПАРАМЕТРЫ', 'ПАРАМЕТРЫ')} ===
+• ${t('Тема', 'Тэма')}: ${lessonPlan || '[ТЕМА НЕ УКАЗАНА]'}
+• ${t('Язык контента', 'Мова зместу')}: ${contentLangName}
+• ${t('Количество заданий: СТРОГО', 'Колькасць заданняў: СТРОГА')} ${totalTasks} ${t('заданий', 'заданняў')}
+• ${t('Формат: A4', 'Фармат: A4')} ${orientation === 'portrait' ? t('вертикальный', 'вертыкальны') : t('горизонтальный', 'гарызантальны')}
+• ${t('Стиль', 'Стыль')}: ${stylePrompt}
+${goalsDescriptions.length > 0 ? `• ${t('Цели', 'Мэты')}:\n  ${goalsDescriptions.join('\n  ')}` : ''}
+${extras.length > 0 ? `• ${t('Особенности', 'Асаблівасці')}: ${extras.join(', ')}` : ''}
 
-=== 3. СТРУКТУРА HTML ===
-– Создай <div class="a4-page"> с РОВНЫМИ размерами А4: width: ${fmt.w}; height: ${fmt.h}; max-height: ${fmt.h}; overflow: hidden;
-– ВСЁ содержимое должно поместиться ВНУТРИ этих размеров!
-– Если не помещается — УМЕНЬШАЙ шрифт, отступы, размеры изображений, но НЕ ВЫХОДИ за пределы ${fmt.h} по высоте и ширине!
-– Внутри ${fmt.cols} колонки (CSS columns: ${fmt.cols}).
-– Яркий цветной контур вокруг всего листа (5-10px, градиент).
-– Шапка: Тема (14pt, жирный) + строка «Класс ___ | Дата __________ | Фамилия, имя _______________» (10pt).
+=== 1. ${t('ЯЗЫК КОНТЕНТА', 'МОВА ЗМЕСТУ')} ===
+– ${strictLangInstruction}
+– ${t('Все инструкции и глаголы-действия (Обведи, Вставь, Соедини, Напиши) также должны быть переведены на язык контента.', 'Усе інструкцыі і дзеясловы-дзеянні (Абвядзі, Устаў, Злучы, Напішы) таксама павінны быць перакладзены на мову зместу.')}
+– ${t('Не использовать русские команды для листа на другом языке.', 'Не выкарыстоўваць рускія каманды для ліста на іншай мове.')}
+– ${t('Факты о Беларуси — ТОЛЬКО точные, проверенные, соответствуют правде.', 'Факты пра Беларусь — ТОЛЬКІ дакладныя, правераныя, адпавядаюць праўдзе.')} 
 
-=== 4. ЗАДАНИЯ ===
-– Каждое задание — в цветной рамке с эмодзи.
-– Padding внутри рамки: 6px, margin между рамками: 6px.
-– Размер шрифта заданий: СТРОГО 10pt.
-– Line-height: 1.2, margin между элементами: 5-8px.
-– Цвет текста: СТРОГО чёрный (#000000).
-– Инструкции — жирным шрифтом.
+=== 2. ${t('ГОСУДАРСТВЕННЫЕ СИМВОЛЫ БЕЛАРУСИ — КРИТИЧЕСКИ ВАЖНО!', 'ДЗЯРЖАЎНЫЯ СІМВАЛЫ БЕЛАРУСІ — КРЫТЫЧНА ВАЖНА!')} ===
+🚩 ${t('ГОСУДАРСТВЕННЫЙ ФЛАГ И ГОСУДАРСТВЕННЫЙ ГЕРБ РЕСПУБЛИКИ БЕЛАРУСЬ генерировать в изображениях только правильные и официальные (если они нужны на изображении):', 'ДЗЯРЖАЎНЫ СЦЯГ І ДЗЯРЖАЎНЫ ГЕРБ РЭСПУБЛІКІ БЕЛАРУСЬ генераваць у выявах толькі правільныя і афіцыйныя (калі яны патрэбны на выяве):')}
+✓ ${t('Правильный флаг: красно-зелёный с бело-красным орнаментом слева 🇧🇾', 'Правільны сцяг: чырвона-зялёны з бела-чырвоным арнаментам злева 🇧🇾')}
+✓ ${t('Правильный герб: золотой контур Беларуси в золотых лучах солнца, красная звезда сверху, венок из колосьев', 'Правільны герб: залаты контур Беларусі ў залатых промнях сонца, чырвоная зорка зверху, вянок з каласоў')} 
+⚠️ ${t('ЕСЛИ ИСПОЛЬЗУЕШЬ ДРУГИЕ ИЗОБРАЖЕНИЯ ФЛАГА ИЛИ ГЕРБА — ЭТО ГРУБАЯ ОШИБКА!', 'КАЛІ ВЫКАРЫСТОЎВАЕШ ІНШЫЯ ВЫЯВЫ СЦЯГА АЛЬБО ГЕРБА — ГЭТА ГРУБАЯ ПАМЫЛКА!')}
+
+=== 3. ${t('СТРУКТУРА HTML', 'СТРУКТУРА HTML')} ===
+– ${t('Создай <div class="a4-page"> с размерами А4: width:', 'Ствары <div class="a4-page"> з памерамі А4: width:')} ${fmt.w}; min-height: ${fmt.h}; max-height: ${fmt.h}; overflow: hidden;
+– ${t('ВСЁ содержимое должно поместиться ВНУТРИ этих размеров!', 'Увесь змест павінен змясціцца ЎНУТРЫ гэтых памераў!')}
+– ${t('Если не помещается — УМЕНЬШАЙ шрифт (до 8pt), отступы, размеры изображений, но НЕ ВЫХОДИ за пределы', 'Калі не змяшчаецца — ПАМЯНШАЙ шрыфт (да 8pt), водступы, памеры выяў, але НЕ ВЫХОДЗЬ за межы')} ${fmt.h} ${t('по высоте и ширине!', 'па вышыні і шырыні!')}
+– ${t('Внутри', 'Унутры')} ${fmt.cols} ${t('колонки (CSS columns:', 'калонкі (CSS columns:')} ${fmt.cols}).
+– ${t('Яркий цветной контур вокруг всего листа (5-10px, градиент).', 'Яркі каляровы контур вакол усяго ліста (5-10px, градыент).')}
+– ${t('Шапка: Тема (16pt, жирный) + строка «Класс ___ | Дата __________ | Фамилия, имя _______________» (11pt).', 'Шапка: Тэма (16pt, тлусты) + радок «Клас ___ | Дата __________ | Прозвішча, імя _______________» (11pt).')}
+
+=== 4. ${t('ЗАДАНИЯ', 'ЗАДАННІ')} ===
+– ${t('Каждое задание — в цветной рамке с эмодзи.', 'Кожнае заданне — у каляровай рамцы з эмодзі.')}
+– Padding ${t('внутри рамки: 6px, margin между рамками: 6px.', 'унутры рамкі: 6px, margin паміж рамкамі: 6px.')}
+– ${t('Размер шрифта заданий: СТРОГО 12pt.', 'Памер шрыфту заданняў: СТРОГА 12pt.')}
+– Line-height: 1.2, margin ${t('между элементами: 5-8px.', 'паміж элементамі: 5-8px.')}
+– ${t('Цвет текста: СТРОГО чёрный (#000000).', 'Колер тэксту: СТРОГА чорны (#000000).')}
+– ${t('Инструкции — жирным шрифтом.', 'Інструкцыі — тлустым шрыфтам.')}
 ${taskDescriptionsText}
 
-=== 5. ИЗОБРАЖЕНИЯ — КРИТИЧЕСКИ ВАЖНО ===
-❌ ЗАПРЕЩЕНО:
-  • Геометрические фигуры (треугольники, круги, палочки)
-  • Схематичные рисунки без детализации
-  • Пиктограммы и иконки
-  • Любой текст, надписи, буквы, цифры или символы ВНУТРИ изображений (ни на русском, ни на белорусском, ни на английском, ни на китайском или любом другом языке). Изображения должны быть АБСОЛЮТНО "ЧИСТЫМИ".
-  • Генерировать изображения исторических личностей, писателей, поэтов или других известных людей. Для тем по литературе/истории используй общие символические образы, пейзажи, предметы или абстрактные иллюстрации.
+=== 5. ${t('ИЗОБРАЖЕНИЯ — КРИТИЧЕСКИ ВАЖНО', 'ВЫЯВЫ — КРЫТЫЧНА ВАЖНА')} ===
+❌ ${t('ЗАПРЕЩЕНО:', 'ЗАБАРОНЕНА:')}
+  • ${t('Геометрические фигуры (треугольники, круги, палочки)', 'Геаметрычныя фігуры (трохвугольнікі, кругі, палачкі)')}
+  • ${t('Схематичные рисунки без детализации', 'Схематычныя малюнкі без дэталізацыі')}
+  • ${t('Пиктограммы и иконки', 'Піктаграмы і іконкі')}
+  • ${t('Любой текст, надписи, буквы, цифры или символы ВНУТРИ изображений (ни на русском, ни на белорусском, ни на английском, ни на китайском или любом другом языке). Изображения должны быть АБСОЛЮТНО "ЧИСТЫМИ".', 'Любы тэкст, надпісы, літары, лічбы або сімвалы ЎНУТРЫ выяў (ні на рускай, ні на беларускай, ні на англійскай, ні на кітайскай або любой іншай мове). Выявы павінны быць АБСАЛЮТНА "ЧЫСТЫМІ".')}
+  • ${t('Генерировать изображения исторических личностей, писателей, поэтов или других известных людей. Для тем по литературе/истории используй общие символические образы, пейзажи, предметы или абстрактные иллюстрации.', 'Генераваць выявы гістарычных асоб, пісьменнікаў, паэтаў або іншых вядомых людзей. Для тэм па літаратуры/гісторыі выкарыстоўвай агульныя сімвалічныя вобразы, пейзажы, прадметы або абстрактныя ілюстрацыі.')}
   
-✅ ТРЕБУЕТСЯ:
-  • Реалистичные фотографии или детализированные иллюстрации
+✅ ${t('ТРЕБУЕТСЯ:', 'ПАТРАБУЕЦЦА:')}
+  • ${t('Реалистичные фотографии или детализированные иллюстрации', 'Рэалістычныя фатаграфіі або дэталізаваныя ілюстрацыі')}
   • ${imageStylePrompt}
-  • Чёткие детали, естественные цвета
-  • "Чистые" картинки без встроенного текста. Весь необходимый текст (названия, подписи) должен накладываться ОТДЕЛЬНО через HTML/CSS под изображением.
+  • ${t('Чёткие детали, естественные цвета', 'Выразныя дэталі, натуральныя колеры')}
+  • ${t('"Чистые" картинки без встроенного текста. Весь необходимый текст (названия, подписи) должен накладываться ОТДЕЛЬНО через HTML/CSS под изображением.', '"Чыстыя" малюнкі без убудаванага тэксту. Увесь неабходны тэкст (назвы, подпісы) павінен накладвацца АСОБНА праз HTML/CSS пад выявай.')}
   
-– Размер изображений: высота СТРОГО 40mm, ширина — по ширине рамки задания.
+– ${t('Размер изображений: высота СТРОГО 40mm, ширина — по ширине рамки задания.', 'Памер выяў: вышыня СТРОГА 40mm, шырыня — па шырыні рамкі задання.')}
 – CSS: img { max-width: 100%; height: auto; object-fit: contain; display: block; margin: 4px auto; }
-– Подписи под изображениями: курсив, 8pt (через HTML, не на картинке!).
-${hasSlavicLook ? '– Люди на изображениях: ТОЛЬКО славянской внешности (светлая кожа, светлые/русые волосы).' : ''}
-– 3-5 тематических изображений (base64 или URL).
+– ${t('Подписи под изображениями: курсив, 8pt (через HTML, не на картинке!).', 'Подпісы пад выявамі: курсіў, 8pt (праз HTML, не на малюнку!).')}
+${hasSlavicLook ? `– ${t('Люди на изображениях: ТОЛЬКО славянской внешности (светлая кожа, светлые/русые волосы).', 'Людзі на выявах: ТОЛЬКІ славянскай знешнасці (светлая скура, светлыя/русыя валасы).')}` : ''}
+– 3-5 ${t('тематических изображений (base64 или URL).', 'тэматычных выяў (base64 або URL).')}
 
-=== 6. ФОРМАТЫ ОТВЕТОВ ===
-– Пунктирные линии для заполнения: длина 3-4 см, высота строки 18px.
-– Таблицы: <table> с border/padding, пустые ячейки (3-5 шт).
-– Поля для ответов: пунктирные строки высотой 20-25px.
-– Квадратики для галочек: 12×12px.
+=== 6. ${t('ФОРМАТЫ ОТВЕТОВ', 'ФАРМАТЫ АДКАЗАЎ')} ===
+– ${t('Пунктирные линии для заполнения: длина 3-4 см, высота строки 18px.', 'Пункцірныя лініі для запаўнення: даўжыня 3-4 см, вышыня радка 18px.')}
+– ${t('Таблицы: <table> с border/padding, пустые ячейки (3-5 шт).', 'Табліцы: <table> з border/padding, пустыя ячэйкі (3-5 шт).')}
+– ${t('Поля для ответов: пунктирные строки высотой 20-25px.', 'Палі для адказаў: пункцірныя радкі вышынёй 20-25px.')}
+– ${t('Квадратики для галочек: 12×12px.', 'Квадрацікі для птушак: 12×12px.')}
 
-=== 7. ПЕЧАТЬ — КРИТИЧЕСКИ ВАЖНО ===
+=== 7. ${t('ПЕЧАТЬ — КРИТИЧЕСКИ ВАЖНО', 'ДРУК — КРЫТЫЧНА ВАЖНА')} ===
 – @page { size: ${fmt.w} ${fmt.h}; margin: 0; }
 – @media print {
     html, body { 
@@ -782,103 +1055,333 @@ ${hasSlavicLook ? '– Люди на изображениях: ТОЛЬКО сл
     }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
-– ЦЕНТРИРОВАНИЕ: display:inline-block + text-align:center (НЕ position:absolute!).
-– СТРОГО ОДИН ЛИСТ А4 — весь контент должен поместиться на один лист!
-– Размеры .a4-page и @page — ИДЕНТИЧНЫ (${fmt.w} × ${fmt.h}).
+– ${t('ЦЕНТРИРОВАНИЕ: display:inline-block + text-align:center (НЕ position:absolute!).', 'ЦЭНТРАВАННЕ: display:inline-block + text-align:center (НЕ position:absolute!).')}
+– ${t('СТРОГО ОДИН ЛИСТ А4 — весь контент должен поместиться на один лист!', 'СТРОГА АДЗІН ЛІСТ А4 — увесь змест павінен змясціцца на адзін ліст!')}
+– ${t('Размеры .a4-page и @page — ИДЕНТИЧНЫ', 'Памеры .a4-page і @page — ІДЭНТЫЧНЫЯ')} (${fmt.w} × ${fmt.h}).
 
-=== 8. ДОПОЛНИТЕЛЬНО ===
-${hasReflection ? `– Рефлексия в конце: «Что нового я узнал?» (2 строки) + «Нарисуй смайлик» (поле 2×2 см).` : ''}
-${hasGradingScale ? `– Шкала оценивания: «Мои баллы: _____» + «Молодец! ⭐⭐⭐» | «Хорошо! ⭐⭐» | «Старайся! ⭐»` : ''}
-– Подпись автора внизу: «© Ирина Гаевская, учитель начальных классов, Республика Беларусь 🇧🇾» (9pt).
-– Заполни пустоту: если осталось место — добавь декор, советы, мини-вопросы.
+=== 8. ${t('ДОПОЛНИТЕЛЬНО', 'ДАДАТКОВА')} ===
+${hasReflection ? `– ${t('Рефлексия в конце: «Что нового я узнал?» (2 строки) + «Нарисуй смайлик» (поле 2×2 см).', 'Рэфлексія ў канцы: «Што новага я даведаўся?» (2 радкі) + «Намалюй смайлік» (поле 2×2 см).')}` : ''}
+${hasGradingScale ? `– ${t('Шкала оценивания: «Мои баллы: _____» + «Молодец! ⭐⭐⭐» | «Хорошо! ⭐⭐» | «Старайся! ⭐»', 'Шкала ацэньвання: «Мае балы: _____» + «Малайчына! ⭐⭐⭐» | «Добра! ⭐⭐» | «Старайся! ⭐»')}` : ''}
+– ${t('Подпись автора внизу: «© Ирина Гаевская, учитель начальных классов, Республика Беларусь 🇧🇾» (9pt).', 'Подпіс аўтара ўнізе: «© Ірына Гаеўская, настаўнік пачатковых класаў, Рэспубліка Беларусь 🇧🇾» (9pt).')}
+– ${t('Заполни пустоту: если осталось место — добавь декор, советы, мини-вопросы.', 'Запоўні пустату: калі засталося месца — дадай дэкор, парады, міні-пытанні.')}
 
-=== 9. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ ===
-– Единый HTML-файл, только HTML+CSS, БЕЗ JavaScript.
-– НЕ ОБЪЯСНЯЙ — сразу выдай только код.
+=== 9. ${t('ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ', 'ТЭХНІЧНЫЯ ПАТРАБАВАННІ')} ===
+– ${t('Единый HTML-файл, только HTML+CSS, БЕЗ JavaScript.', 'Адзіны HTML-файл, толькі HTML+CSS, БЕЗ JavaScript.')}
+– ${t('НЕ ОБЪЯСНЯЙ — сразу выдай только код.', 'НЕ ТЛУМАЧ — адразу выдай толькі код.')}
 
-=== ✅ ПРОВЕРКА ПЕРЕД ГЕНЕРАЦИЕЙ ===
-1. ✓ Язык контента — ${contentLangName}
-2. ✓ Размер шрифта заданий — 10pt
-3. ✓ Размер изображений — высота 40mm, ширина по рамке
-4. ✓ СТРОГО ОДИН лист А4 (${fmt.w} × ${fmt.h}) — НЕ растягивать!
-5. ✓ height и max-height у .a4-page равны ${fmt.h}, overflow: hidden
-6. ✓ Реалистичные изображения (НЕ геометрия!)
-7. ✓ Центрирование при печати (inline-block, НЕ absolute)
-8. ✓ Все задания помещаются без обрезки
-9. ✓ Количество заданий — СТРОГО ${totalTasks}
-10. ✓ Флаг РБ — ТОЛЬКО правильный (красно-зелёный с орнаментом)
-11. ✓ Герб РБ — ТОЛЬКО правильный (зелёный контур с венком)
-12. ✓ Изображения АБСОЛЮТНО "ЧИСТЫЕ" (без текста, надписей и символов на любом языке)?
-13. ✓ НЕ сгенерированы изображения исторических личностей, писателей или известных людей?
-${hasSlavicLook ? '14. ✓ Люди — славянской внешности' : ''}
+=== ✅ ${t('ПРОВЕРКА ПЕРЕД ГЕНЕРАЦИЕЙ', 'ПРАВЕРКА ПЕРАД ГЕНЕРАЦЫЯЙ')} ===
+1. ✓ ${t('Язык контента —', 'Мова зместу —')} ${contentLangName}
+2. ✓ ${t('Размер шрифта заданий — 12pt', 'Памер шрыфту заданняў — 12pt')}
+3. ✓ ${t('Размер изображений — высота 40mm, ширина по рамке', 'Памер выяў — вышыня 40mm, шырыня па рамцы')}
+4. ✓ ${t('СТРОГО ОДИН лист А4', 'СТРОГА АДЗІН ліст А4')} (${fmt.w} × ${fmt.h}) — ${t('НЕ растягивать!', 'НЕ расцягваць!')}
+5. ✓ height ${t('и max-height у .a4-page равны', 'і max-height у .a4-page роўныя')} ${fmt.h}, overflow: hidden
+6. ✓ ${t('Реалистичные изображения (НЕ геометрия!)', 'Рэалістычныя выявы (НЕ геаметрыя!)')}
+7. ✓ ${t('Центрирование при печати (inline-block, НЕ absolute)', 'Цэнтраванне пры друку (inline-block, НЕ absolute)')}
+8. ✓ ${t('Все задания помещаются без обрезки', 'Усе заданні змяшчаюцца без абрэзкі')}
+9. ✓ ${t('Количество заданий — СТРОГО', 'Колькасць заданняў — СТРОГА')} ${totalTasks}
+10. ✓ ${t('Флаг РБ — ТОЛЬКО правильный (красно-зелёный с орнаментом)', 'Сцяг РБ — ТОЛЬКІ правільны (чырвона-зялёны з арнаментам)')}
+11. ✓ ${t('Герб РБ — ТОЛЬКО правильный (золотой контур с венком)', 'Герб РБ — ТОЛЬКІ правільны (залаты контур з вянком)')}
+12. ✓ ${t('Изображения АБСОЛЮТНО "ЧИСТЫЕ" (без текста, надписей и символов на любом языке)?', 'Выявы АБСАЛЮТНА "ЧЫСТЫЯ" (без тэксту, надпісаў і сімвалаў на любой мове)?')}
+13. ✓ ${t('НЕ сгенерированы изображения исторических личностей, писателей или известных людей?', 'НЕ згенераваныя выявы гістарычных асоб, пісьменнікаў або вядомых людзей?')}
+${hasSlavicLook ? `14. ✓ ${t('Люди — славянской внешности', 'Людзі — славянскай знешнасці')}` : ''}
 
-Если что-то не так — ИСПРАВЬ перед выдачей кода!`;
+${t('Если что-то не так — ИСПРАВЬ перед выдачей кода!', 'Калі нешта не так — ВЫПРАЎ перад выдачай коду!')}`;
 
-      document.getElementById('promptOutput').textContent = prompt;
-      document.getElementById('copyBtn').disabled = false;
-      document.getElementById('openQwenBtn').disabled = false;
-      document.getElementById('downloadBtn').disabled = false;
+      return { prompt, totalTasks, contentLang, contentLangName, subjectName, promptLang };
+    }
+
+    /* ========== РЕНДЕР ИНТЕРФЕЙСА ========== */
+    function renderPreview() {
+      const result = buildPrompt();
+      const chars = result.prompt.length;
+      const words = result.prompt.split(/\s+/).filter(Boolean).length;
+      const tokens = Math.round(chars / 3.3);
+
+      document.getElementById("previewStats").innerHTML = `
+        <div class="stat"><div class="stat-label">Заданий</div><div class="stat-value accent">${result.totalTasks}</div></div>
+        <div class="stat"><div class="stat-label">Язык</div><div class="stat-value">${result.contentLang.toUpperCase()}</div></div>
+        <div class="stat"><div class="stat-label">Формат</div><div class="stat-value">${state.orientation === "portrait" ? "А4 ↑" : "А4 ↔"}</div></div>
+        <div class="stat"><div class="stat-label">Символов</div><div class="stat-value">${chars.toLocaleString("ru-RU")}</div></div>
+        <div class="stat"><div class="stat-label">Слов</div><div class="stat-value">${words.toLocaleString("ru-RU")}</div></div>
+        <div class="stat"><div class="stat-label">~Токенов</div><div class="stat-value">≈${tokens.toLocaleString("ru-RU")}</div></div>
+      `;
+
+      const warnings = [];
+      if (!state.lessonPlan.trim()) warnings.push({ kind: "red", text: "Тема урока не заполнена — в промпте будет пометка [ТЕМА НЕ УКАЗАНА]." });
+      if (result.totalTasks === 0) warnings.push({ kind: "amber", text: "Не отмечен ни один тип заданий: ИИ получит «СТРОГО 0 заданий». Выберите хотя бы один." });
       
-      showNotification(`✅ Промпт сгенерирован! (заданий: ${totalTasks})`);
-    }
+      document.getElementById("previewWarnings").innerHTML = warnings.map(w => `
+        <div class="warning ${w.kind}">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="margin-top:1px;flex-shrink:0"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg>
+          <span>${w.text}</span>
+        </div>
+      `).join("");
 
-    function copyPrompt() {
-      const text = document.getElementById('promptOutput').textContent;
-      if (!text) { showNotification("Сначала сгенерируйте промпт!", 'error'); return; }
-      navigator.clipboard.writeText(text).then(() => {
-        showNotification("✅ Промпт скопирован!");
-      }).catch(() => { showNotification("❌ Не удалось скопировать", 'error'); });
-    }
-
-    function downloadAsHTML() {
-      const htmlContent = document.getElementById('htmlOutput').textContent;
-      if (!htmlContent || htmlContent.trim() === '') {
-        showNotification("⚠️ Сначала получите HTML от Qwen", 'error');
-        const existingField = document.getElementById('htmlInputField');
-        if (existingField) { existingField.scrollIntoView({ behavior: 'smooth' }); return; }
-        const div = document.createElement('div');
-        div.id = 'htmlInputField';
-        div.style.cssText = 'margin-top: 20px; padding: 20px; background: #f0f9ff; border-radius: 12px; border: 3px solid #4a90e2;';
-        div.innerHTML = `<label style="font-weight: bold; color: #2a5c82; margin-bottom: 10px; display: block;">📄 Вставьте HTML-код:</label>
-          <textarea id="htmlCodeInput" placeholder="<html>...вставьте код...</html>" style="width: 100%; min-height: 300px; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-family: monospace; font-size: 13px;"></textarea>
-          <button onclick="saveAndDownloadHTML()" style="margin-top: 10px; padding: 12px 24px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px;">💾 Скачать</button>`;
-        document.querySelector('.container').appendChild(div);
-        div.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-      performDownload(htmlContent);
-    }
-
-    function saveAndDownloadHTML() {
-      const htmlCode = document.getElementById('htmlCodeInput').value;
-      if (!htmlCode || htmlCode.trim() === '') { showNotification("❌ Вставьте HTML-код!", 'error'); return; }
-      document.getElementById('htmlOutput').textContent = htmlCode;
-      performDownload(htmlCode);
-      const field = document.getElementById('htmlInputField');
-      if (field) field.remove();
-    }
-
-    function performDownload(content) {
-      const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `рабочий-лист-${Date.now()}.html`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showNotification("✅ Файл скачан!");
-    }
-
-    function openInQwen() {
-      const text = document.getElementById('promptOutput').textContent;
-      if (!text) { showNotification("Сначала сгенерируйте промпт!", 'error'); return; }
-      navigator.clipboard.writeText(text).then(() => {
-        showNotification("✅ Промпт скопирован! Открываю Qwen...");
-        setTimeout(() => { window.open('https://chat.qwen.ai', '_blank'); }, 1000);
+      const segs = [];
+      let cur = { type: "lead", body: [] };
+      result.prompt.split("\n").forEach(line => {
+        const m = line.match(/^=== (.+?) ===$/);
+        if (m) { segs.push(cur); cur = { type: "section", title: m[1], body: [] }; }
+        else cur.body.push(line);
       });
+      segs.push(cur);
+
+      document.getElementById("previewContent").innerHTML = segs.filter(s => s.type === "section" || s.body.some(l => l.trim())).map(s => {
+        if (s.type === "lead") return `<div class="prompt-lead">${escapeHtml(s.body.join("\n"))}</div>`;
+        return `<div class="prompt-section">
+          <div class="prompt-section-head">
+            <span class="prompt-section-diamond"></span>
+            <span class="prompt-section-title">${escapeHtml(s.title)}</span>
+            <span class="prompt-section-line"></span>
+          </div>
+          <div class="prompt-section-body">${escapeHtml(s.body.join("\n"))}</div>
+        </div>`;
+      }).join("");
+
+      const stamp = document.getElementById("tasksStamp");
+      stamp.textContent = `заданий: ${result.totalTasks}`;
+      stamp.className = `stamp ${result.totalTasks > 0 ? "green" : "red"}`;
+      stamp.style.animation = "none"; stamp.offsetHeight; stamp.style.animation = "";
     }
+
+    function renderA4Mini() {
+      const mini = document.getElementById("a4Mini");
+      mini.className = `a4-mini ${state.orientation} ${state.style}`;
+      const n = Math.max(Math.min(state.taskTypes.length + (state.otherTaskType.trim() ? 1 : 0), 8), 0);
+      let inner = `<div class="a4-mini-title"></div><div class="a4-mini-sub"></div>`;
+      if (n > 0) {
+        inner += `<div class="a4-mini-tasks">${Array.from({length:n}).map(() => `<div class="a4-mini-task"></div>`).join("")}</div>`;
+      } else {
+        inner += `<div class="a4-mini-empty">выберите типы заданий</div>`;
+      }
+      inner += `<div class="a4-mini-footer"></div>`;
+      mini.innerHTML = inner;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function createChip(label, accent, checked) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `chip chip-${accent}`;
+      btn.setAttribute("aria-pressed", checked ? "true" : "false");
+      btn.innerHTML = `
+        <span class="chip-check"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
+        <span>${label}</span>
+      `;
+      return btn;
+    }
+
+    /* ========== ИНИЦИАЛИЗАЦИЯ ========== */
+    function init() {
+      const subjSel = document.getElementById("subjectSelect");
+      Object.keys(subjectsRU).forEach(key => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = key === 'bel_mova' ? 'Беларуская мова' : key === 'bel_lit' ? 'Беларуская літаратура' : key === 'obuch_chtenie' ? 'Обучение грамоте (чтение)' : key === 'obuch_pismo' ? 'Обучение грамоте (письмо)' : key === 'rus_yaz' ? 'Русский язык' : key === 'rus_lit' ? 'Русская литература' : key === 'angl_yaz' ? 'Английский язык' : key === 'nem_yaz' ? 'Немецкий язык' : key === 'fr_yaz' ? 'Французский язык' : key === 'matem' ? 'Математика' : key === 'chel_mir' ? 'Человек и мир' : key === 'izo' ? 'Изобразительное искусство' : key === 'trud' ? 'Трудовое обучение' : key === 'muzyka' ? 'Музыка' : key === 'informatika' ? 'Информатика' : key === 'vsem_ist' ? 'Всемирная история' : key === 'ist_bel_context' ? 'История Беларуси в контексте всемирной истории' : key === 'ist_bel' ? 'История Беларуси' : key === 'obshestvo' ? 'Обществоведение' : key === 'geografiya' ? 'География' : key === 'biologiya' ? 'Биология' : key === 'fizika' ? 'Физика' : key === 'astronomiya' ? 'Астрономия' : key === 'himiya' ? 'Химия' : key === 'iskusstvo' ? 'Искусство' : key === 'cherchenie' ? 'Черчение' : key === 'obzh' ? 'Основы безопасности жизнедеятельности' : key === 'fizkultura' ? 'Физическая культура и здоровье' : key === 'dopriziv' ? 'Допризывная подготовка' : 'Медицинская подготовка';
+        subjSel.appendChild(opt);
+      });
+      subjSel.value = state.subject;
+      subjSel.addEventListener("change", () => { state.subject = subjSel.value; saveState(); renderPreview(); });
+
+      document.querySelectorAll("#langSegmented button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.worksheetLanguage = btn.dataset.value;
+          document.querySelectorAll("#langSegmented button").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+          saveState(); renderPreview();
+        });
+        btn.setAttribute("aria-pressed", btn.dataset.value === state.worksheetLanguage ? "true" : "false");
+      });
+
+      const gradeGrid = document.getElementById("gradeGrid");
+      for (let i = 1; i <= 11; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "grade-btn"; btn.textContent = i;
+        btn.setAttribute("aria-pressed", i === state.grade ? "true" : "false");
+        btn.addEventListener("click", () => {
+          state.grade = i;
+          document.querySelectorAll(".grade-btn").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+          document.getElementById("gradeHint").textContent = `${i} класс`;
+          saveState(); renderPreview();
+        });
+        gradeGrid.appendChild(btn);
+      }
+      document.getElementById("gradeHint").textContent = `${state.grade} класс`;
+
+      document.querySelectorAll("#orientSegmented button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.orientation = btn.dataset.value;
+          document.querySelectorAll("#orientSegmented button").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+          saveState(); renderPreview(); renderA4Mini();
+        });
+        btn.setAttribute("aria-pressed", btn.dataset.value === state.orientation ? "true" : "false");
+      });
+
+      document.querySelectorAll("#styleCards .style-card").forEach(card => {
+        card.addEventListener("click", () => {
+          state.style = card.dataset.value;
+          document.querySelectorAll("#styleCards .style-card").forEach(c => c.setAttribute("aria-pressed", c === card ? "true" : "false"));
+          saveState(); renderPreview(); renderA4Mini();
+        });
+        card.setAttribute("aria-pressed", card.dataset.value === state.style ? "true" : "false");
+      });
+
+      const goalsContainer = document.getElementById("goalsChips");
+      Object.keys(GOALS_LABELS).forEach(k => {
+        const chip = createChip(GOALS_LABELS[k], "amber", state.goals.includes(k));
+        chip.addEventListener("click", () => {
+          const idx = state.goals.indexOf(k);
+          if (idx >= 0) state.goals.splice(idx, 1); else state.goals.push(k);
+          chip.setAttribute("aria-pressed", state.goals.includes(k) ? "true" : "false");
+          saveState(); renderPreview();
+        });
+        goalsContainer.appendChild(chip);
+      });
+
+      const tasksContainer = document.getElementById("taskTypesChips");
+      Object.keys(TASKS_LABELS).forEach(k => {
+        const chip = createChip(TASKS_LABELS[k], "red", state.taskTypes.includes(k));
+        chip.addEventListener("click", () => {
+          const idx = state.taskTypes.indexOf(k);
+          if (idx >= 0) state.taskTypes.splice(idx, 1); else state.taskTypes.push(k);
+          chip.setAttribute("aria-pressed", state.taskTypes.includes(k) ? "true" : "false");
+          saveState(); renderPreview(); renderA4Mini();
+        });
+        tasksContainer.appendChild(chip);
+      });
+
+      const extrasContainer = document.getElementById("extrasChips");
+      Object.keys(EXTRAS_LABELS).forEach(k => {
+        const chip = createChip(EXTRAS_LABELS[k], "green", state.extras.includes(k));
+        chip.addEventListener("click", () => {
+          const idx = state.extras.indexOf(k);
+          if (idx >= 0) state.extras.splice(idx, 1); else state.extras.push(k);
+          chip.setAttribute("aria-pressed", state.extras.includes(k) ? "true" : "false");
+          saveState(); renderPreview();
+        });
+        extrasContainer.appendChild(chip);
+      });
+
+      const lessonPlan = document.getElementById("lessonPlan");
+      lessonPlan.value = state.lessonPlan;
+      lessonPlan.addEventListener("input", () => { state.lessonPlan = lessonPlan.value; saveState(); renderPreview(); });
+
+      ["otherGoal", "otherTaskType", "otherExtra"].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = state[id];
+        el.addEventListener("input", () => { state[id] = el.value; saveState(); renderPreview(); renderA4Mini(); checkGenerateButton(); });
+      });
+
+      const htmlCode = document.getElementById("htmlCode");
+      htmlCode.addEventListener("input", () => {
+        const v = htmlCode.value;
+        document.getElementById("htmlMeta").textContent = v.trim() ? `${v.length.toLocaleString("ru-RU")} символов HTML-кода` : "Поле пока пустое";
+        document.getElementById("clearHtmlBtn").style.display = v ? "block" : "none";
+      });
+      document.getElementById("clearHtmlBtn").addEventListener("click", () => { htmlCode.value = ""; htmlCode.dispatchEvent(new Event("input")); });
+
+      document.getElementById("generateBtn").addEventListener("click", () => {
+        if (!state.lessonPlan.trim()) {
+          showToast("Введите тему или план-конспект урока", "error");
+          document.getElementById("lessonPlan").focus();
+          return;
+        }
+        showToast(`Промпт готов! Заданий в листе: ${buildPrompt().totalTasks}`);
+        document.getElementById("previewPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state = { ...DEFAULT_STATE };
+        saveState();
+        document.getElementById("lessonPlan").value = "";
+        document.getElementById("otherGoal").value = "";
+        document.getElementById("otherTaskType").value = "";
+        document.getElementById("otherExtra").value = "";
+        document.getElementById("subjectSelect").value = state.subject;
+        document.querySelectorAll("#langSegmented button").forEach(b => b.setAttribute("aria-pressed", b.dataset.value === state.worksheetLanguage ? "true" : "false"));
+        document.querySelectorAll(".grade-btn").forEach((b, i) => b.setAttribute("aria-pressed", (i+1) === state.grade ? "true" : "false"));
+        document.getElementById("gradeHint").textContent = `${state.grade} класс`;
+        document.querySelectorAll("#orientSegmented button").forEach(b => b.setAttribute("aria-pressed", b.dataset.value === state.orientation ? "true" : "false"));
+        document.querySelectorAll("#styleCards .style-card").forEach(c => c.setAttribute("aria-pressed", c.dataset.value === state.style ? "true" : "false"));
+        document.querySelectorAll("#goalsChips .chip").forEach((c, i) => c.setAttribute("aria-pressed", state.goals.includes(Object.keys(GOALS_LABELS)[i]) ? "true" : "false"));
+        document.querySelectorAll("#taskTypesChips .chip").forEach((c, i) => c.setAttribute("aria-pressed", state.taskTypes.includes(Object.keys(TASKS_LABELS)[i]) ? "true" : "false"));
+        document.querySelectorAll("#extrasChips .chip").forEach((c, i) => c.setAttribute("aria-pressed", state.extras.includes(Object.keys(EXTRAS_LABELS)[i]) ? "true" : "false"));
+        renderPreview(); renderA4Mini(); checkGenerateButton();
+        showToast("Форма очищена", "info");
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        const result = buildPrompt();
+        const ok = await copyText(result.prompt);
+        const btn = document.getElementById("copyBtn");
+        if (ok) {
+          btn.classList.add("copied");
+          btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> Скопировано`;
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.innerHTML = `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Скопировать`;
+          }, 2200);
+          showToast(`Промпт скопирован (${result.prompt.length.toLocaleString("ru-RU")} символов)`);
+        } else {
+          showToast("Не удалось скопировать — выделите текст вручную", "error");
+        }
+      });
+
+      // Универсальная функция: копировать промпт и открыть ассистента
+      async function openAssistant(url, name) {
+        const result = buildPrompt();
+        const ok = await copyText(result.prompt);
+        showToast(ok ? `Промпт скопирован — открываю ${name}…` : `Открываю ${name} (скопируйте промпт вручную)`, ok ? "success" : "info");
+        setTimeout(() => window.open(url, "_blank", "noopener"), 500);
+      }
+
+      document.getElementById("qwenBtn").addEventListener("click", () => openAssistant("https://chat.qwen.ai/", "Qwen"));
+      document.getElementById("deepseekBtn").addEventListener("click", () => openAssistant("https://chat.deepseek.com/", "DeepSeek"));
+
+      document.getElementById("downloadTxtBtn").addEventListener("click", () => {
+        const result = buildPrompt();
+        downloadBlob(result.prompt, `промпт-рабочий-лист-${Date.now()}.txt`, "text/plain;charset=utf-8");
+        showToast("Файл с промптом скачан");
+      });
+
+      document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+        const code = document.getElementById("htmlCode").value.trim();
+        if (!code) { showToast("Сначала вставьте HTML-код, полученный от нейросети", "error"); return; }
+        if (!/<[a-z!]/i.test(code)) { showToast("Похоже, это не HTML-код — проверьте содержимое", "error"); return; }
+        downloadBlob(code, `рабочий-лист-${Date.now()}.html`, "text/html;charset=utf-8");
+        showToast("Файл скачан! Откройте его и распечатайте: Ctrl+P");
+      });
+
+      document.getElementById("previewHtmlBtn").addEventListener("click", () => {
+        const code = document.getElementById("htmlCode").value.trim();
+        if (!code) { showToast("Сначала вставьте HTML-код", "error"); return; }
+        const blob = new Blob([code], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        window.open(url, "_blank", "noopener");
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      });
+
+      // Добавляем слушатели для обновления состояния кнопки генерации
+      document.querySelectorAll("#taskTypesChips .chip").forEach(chip => {
+        chip.addEventListener("click", checkGenerateButton);
+      });
+
+      renderPreview();
+      renderA4Mini();
+      checkGenerateButton();
+    }
+
+    function checkGenerateButton() {
+      const hasTasks = state.taskTypes.length > 0 || state.otherTaskType.trim().length > 0;
+      const btn = document.getElementById("generateBtn");
+      if (btn) {
+        btn.disabled = !hasTasks;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
   </script>
 </body>
 </html>
